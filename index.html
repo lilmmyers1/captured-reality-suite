@@ -10769,6 +10769,22 @@ function jobActivityCard(id){
   }).join(''));
 }
 /* Shared by the full and restricted job pages so the two can't drift. */
+/* Whether Lands has authenticated the job's plan. jobs.authenticated is
+   'Yes', 'N/A' (no plan goes to Lands) or blank; auth_date is the day it
+   came back stamped. A blank one with an open filing reads "with Lands
+   since ..." so a plan waiting on authentication is easy to spot. */
+function jobAuthCell(j){
+  var v = String(j.authenticated||'').trim().toLowerCase();
+  if(v==='yes') return '<span class="pill p-ok">Authenticated</span>'+
+    (j.auth_date?' <span class="mut">'+esc(dt(j.auth_date))+'</span>':'');
+  if(v==='n/a') return '<span class="mut">Not needed</span>';
+  var open = (S.applications||[]).filter(function(a){
+    return a.job_id===j.id && (a.status||'Open')==='Open' && a.submission_date; })
+    .sort(function(x,y){ return x.submission_date<y.submission_date?-1:1; })[0];
+  if(!open && (j.status==='Completed' || j.predates_database)) return '<span class="mut">Not recorded</span>';
+  return '<span class="pill p-warn">Not yet</span>'+
+    (open?' <span class="mut">with Lands since '+esc(dt(open.submission_date))+'</span>':'');
+}
 function jobDetailRows(j){
   function row(l,v){ return v==null||v===''?'':'<dt>'+esc(l)+'</dt><dd>'+v+'</dd>'; }
   return row('Status', pill(j.status))+ row('Category', jobCategoryLabel(j.job_category))+
@@ -10783,6 +10799,7 @@ function jobDetailRows(j){
     row('Start', j.start_date?dt(j.start_date):null)+
     row('Due', j.due_date?dt(j.due_date):null)+
     row('Delivered', j.delivered_date?dt(j.delivered_date):null)+
+    (j.job_category!=='professional_services'?row('Plan authenticated', jobAuthCell(j)):'')+
     row('Folder', esc(j.onedrive_path))+
     row('Legacy code', esc(j.legacy_code))+
     (j.predates_database?row('Pre-Suite', '<span class="pill p-mute">No financial history here</span>'):'');
@@ -11644,7 +11661,11 @@ function jobFormProgressGridHtml(category, j){
         options:['Not Started','In Progress','Under Review','Revisions Needed','Approved']}) : '')+
     fld('Priority','priority',{value:j.priority||'Medium', options:['Low','Medium','High','Critical']})+
     fld('Start date','start_date',{value:j.start_date, type:'date'})+
-    fld('Due date','due_date',{value:j.due_date, type:'date'});
+    fld('Due date','due_date',{value:j.due_date, type:'date'})+
+    (isSurvey ? fld('Plan authenticated','authenticated',{value:j.authenticated||'',
+        options:[{v:'',t:'Not yet'},{v:'Yes',t:'Yes \u2014 authenticated'},{v:'N/A',t:'Not needed'}],
+        hint:'Has Lands stamped the plan?'}) : '')+
+    (isSurvey ? fld('Authenticated on','auth_date',{value:j.auth_date, type:'date'}) : '');
 }
 // Location/site, Drawing name and Technician are all survey-specific too --
 // a Professional services job has no field site, no CAD drawing and no

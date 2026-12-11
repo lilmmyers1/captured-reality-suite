@@ -20404,7 +20404,7 @@ function printTimesheets(type, from, to, lines){
    Pick a crew (grouped by role and pay cycle, owners left out) and a
    period, check the figures and flags, see the exact PDF, then print
    or download it. Nothing is saved — Payroll still runs the pay. */
-var TS_TECH_ANCHOR = '2026-08-28'; // a Technician period-end Friday; periods run Monday to the Friday 11 days later
+var TS_TECH_ANCHOR = '2026-08-21'; // a Technician period-end Friday; periods run Monday to the Friday 11 days later (5-16 Oct, 2-13 Nov, 30 Nov-11 Dec; was 28 Aug, a week off)
 var TSG = {crew:null, emp:'', from:null, to:null, url:null, skip:{}};
 function tsgCrews(){
   var g = {};

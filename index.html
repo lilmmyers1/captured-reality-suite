@@ -15107,8 +15107,9 @@ function daySheet(forDate){
       var mealAmt = ofOn ? (Number(pMeal)>0 ? Number(pMeal) : Number(e.meal_allowance||0)) : 0;
       var rateFor = function(i){
         var p = prior[i]!=null ? prior[i] : null;
-        if(hwOn) return (p && isHolidayWorkedEntry(p)) ? p.rate_applied : round2(Number(e.daily_rate||0)*1.5);
-        return (p && !isHolidayWorkedEntry(p)) ? p.rate_applied : e.daily_rate;
+        // a saved row whose rate went blank must not carry the blank forward (9 Dec 2026 logged everyone at BZ$0)
+        if(hwOn) return (p && isHolidayWorkedEntry(p) && p.rate_applied!=null) ? p.rate_applied : round2(Number(e.daily_rate||0)*1.5);
+        return (p && !isHolidayWorkedEntry(p) && p.rate_applied!=null) ? p.rate_applied : e.daily_rate;
       };
       // keep a note typed on the Add time entry form (e.g. "Camp") when it is re-saved here
       var p0 = prior[0];

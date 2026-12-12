@@ -16064,7 +16064,21 @@ function prOverlapFor(eid, from, to){
    (one is made if there isn't one yet); anyone already on a saved run for
    those dates is left as they are. */
 async function prAutoLine(e, from, to, m){
-  if(e.is_owner || prSavedFor(e.id, from, to)) return true;
+  if(e.is_owner) return true;
+  var sv0 = prSavedFor(e.id, from, to);
+  if(sv0){
+    // re-approved after a Reopen: bring the unpaid pay run line up to the approved figures
+    var l0 = sv0.line;
+    if(l0 && !l0.paid_date && m && m.days!=null){
+      var rv0 = m.reviewed;
+      var upd = {days_worked:m.days, daily_rate:e.daily_rate, base_pay:m.labour, travel_total:(rv0?0:m.trav), meal_total:(rv0?0:m.meal),
+        other_pay:round2(m.allow-(rv0?0:m.trav+m.meal)), deductions:round2(m.ssb+m.tax+m.ded)};
+      var u0 = await sb.from('payroll_lines').update(upd).eq('id', l0.id).select();
+      if(fail('Updating the pay run', u0.error)) return false;
+      var nl = (u0.data||[])[0]; if(nl) S.payrollLines = (S.payrollLines||[]).map(function(x){ return x.id===nl.id ? nl : x; });
+    }
+    return true;
+  }
   var type = e.pay_period || 'weekly';
   var per = (S.payrollPeriods||[]).find(function(p){ return p.period_type===type && p.start_date===from && p.end_date===to; }) || null;
   if(!per){
@@ -16992,6 +17006,11 @@ VIEWS.approvals = function(){
           btn = '<button class="btn ghost sm" data-appr-paid="'+key+'">Edit payment</button>';
         } else btn = '<button class="btn sm" data-appr-paid="'+key+'">Paid</button>';
       }
+      // Javier can send an approved, not-yet-paid time sheet back so it can be corrected and re-sent
+      if(jav && r.state==='approved' && r.a){
+        var svR = isAdmin() ? prSavedFor(r.e.id, r.ws, r.we) : null;
+        if(!(svR && svR.line && svR.line.paid_date)) btn += ' <button class="btn ghost sm" data-appr-reopen="'+r.a.id+'" title="Send it back to be corrected and re-sent">Reopen</button>';
+      }
       return '<tr><td><b>'+esc(apprName(r.e))+'</b>'+
         '<div><button type="button" class="btn sm appr-vbtn" data-appr-view="'+key+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4M9 13h6M9 17h6"></path></svg>View timesheet</button></div>'+
         (r.a && r.a.ref_no ? '<div class="mut mono" style="font-size:11.5px;margin-top:2px">'+esc(r.a.ref_no)+'</div>' : '')+'</td>'+
@@ -17067,6 +17086,19 @@ VIEWS.approvals_after = function(){
     var p = b.dataset.apprWeek.split('|');
     await apprApprove(rowsAll.filter(function(r){ return r.ws===p[0] && r.we===p[1] && r.state==='pending'; }));
   }); });
+  /* Reopen: two clicks (no browser dialog) -- the first arms it, the second
+     sets the time sheet back to waiting so it can be edited and re-sent.
+     The database only lets Javier do this (timesheet_approval_guard). */
+  $$('[data-appr-reopen]').forEach(function(b){ b.onclick = function(ev){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    if(!b.dataset.armed){ b.dataset.armed = '1'; b.textContent = 'Click again to reopen'; b.classList.remove('ghost');
+      setTimeout(function(){ if(b.isConnected){ delete b.dataset.armed; b.textContent = 'Reopen'; b.classList.add('ghost'); } }, 6000); return; }
+    guard(async function(){
+      var r = await sb.from('timesheet_approvals').update({status:'pending', approved_at:null, approved_by:null, seen_by_requester:false}).eq('id', b.dataset.apprReopen).eq('status','approved');
+      if(fail('Reopening the time sheet', r.error)) return;
+      toast('Reopened. It can be corrected and re-sent.');
+    })();
+  }; });
   $$('[data-appr-one]').forEach(function(b){ b.onclick = guard(async function(){
     await apprApprove(rowsAll.filter(function(r){ return r.a && r.a.id===b.dataset.apprOne && r.state==='pending'; }));
   }); });

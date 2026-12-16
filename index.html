@@ -749,28 +749,28 @@ table select.bl-status{width:118px;min-width:118px}
 .p-info{background:var(--info-soft);color:var(--info)}
 .p-mute{background:#EDF1F0;color:var(--ink2)}
 /* Pipeline tab: the job's stages from the Job Checklist Tracker, as stations on a line */
-.pp-line{display:flex;align-items:flex-start;gap:0;margin:4px 0 2px;overflow-x:auto;padding:6px 2px 2px}
-.pp-st{flex:1 1 0;min-width:74px;position:relative;text-align:center;font-size:11.5px;color:var(--mute);padding-top:20px}
-.pp-st::before{content:"";position:absolute;top:7px;left:0;right:0;height:4px;background:var(--line)}
-.pp-st:first-child::before{left:50%}.pp-st:last-child::before{right:50%}
-.pp-st.on::before{background:var(--ok)}.pp-st.cur::before{background:linear-gradient(90deg,var(--ok) 50%,var(--line) 50%)}
-.pp-st i{position:absolute;top:0;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-sizing:border-box}
-.pp-st.on i{border-color:var(--ok);background:var(--ok)}.pp-st.cur i{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 0 0 4px var(--ok-soft)}
-.pp-st.bad i{border-color:var(--bad)}.pp-st.cur{color:var(--ink);font-weight:650}
-.pp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0 4px}
-.pp-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-align:left}
-.pp-box h4{margin:0 0 3px;font-size:12px;font-weight:600;color:var(--mute)}
-.pp-box p{margin:0;font-size:14px;overflow-wrap:anywhere}
-.pp-box .pp-sub{font-size:12px;color:var(--mute);margin-top:3px}
-.pp-box.act{border-left:3px solid var(--bad)}.pp-box.act.wait{border-left-color:var(--ok)}
-.pp-stage{border-top:1px solid var(--line);padding:10px 0 4px}
-.pp-sh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:4px}
-.pp-sh b{font-size:14px}.pp-sh span{font-size:12px;color:var(--mute)}
-.pp-step{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13.5px}
-.pp-step .pill{justify-self:start;align-self:start}
-.pp-step small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
-.pp-stage.later{opacity:.75}
-@media(max-width:600px){.pp-step{grid-template-columns:1fr;gap:3px}}
+.jpp-line{display:flex;align-items:flex-start;gap:0;margin:4px 0 2px;overflow-x:auto;padding:6px 2px 2px}
+.jpp-st{flex:1 1 0;min-width:74px;position:relative;text-align:center;font-size:11.5px;color:var(--mute);padding-top:20px}
+.jpp-st::before{content:"";position:absolute;top:7px;left:0;right:0;height:4px;background:var(--line)}
+.jpp-st:first-child::before{left:50%}.jpp-st:last-child::before{right:50%}
+.jpp-st.on::before{background:var(--ok)}.jpp-st.cur::before{background:linear-gradient(90deg,var(--ok) 50%,var(--line) 50%)}
+.jpp-st i{position:absolute;top:0;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-sizing:border-box}
+.jpp-st.on i{border-color:var(--ok);background:var(--ok)}.jpp-st.cur i{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 0 0 4px var(--ok-soft)}
+.jpp-st.bad i{border-color:var(--bad)}.jpp-st.cur{color:var(--ink);font-weight:650}
+.jpp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0 4px}
+.jpp-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-align:left}
+.jpp-box h4{margin:0 0 3px;font-size:12px;font-weight:600;color:var(--mute)}
+.jpp-box p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.jpp-box .jpp-sub{font-size:12px;color:var(--mute);margin-top:3px}
+.jpp-box.act{border-left:3px solid var(--bad)}.jpp-box.act.wait{border-left-color:var(--ok)}
+.jpp-stage{border-top:1px solid var(--line);padding:10px 0 4px}
+.jpp-sh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:4px}
+.jpp-sh b{font-size:14px}.jpp-sh span{font-size:12px;color:var(--mute)}
+.jpp-step{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13.5px}
+.jpp-step .pill{justify-self:start;align-self:start}
+.jpp-step small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.jpp-stage.later{opacity:.75}
+@media(max-width:600px){.jpp-step{grid-template-columns:1fr;gap:3px}}
 .p-teal{background:var(--accent-soft);color:var(--accent-dk)}
 
 .money{font-variant-numeric:tabular-nums}
@@ -10862,27 +10862,27 @@ function pipeHtml(pj){
     'The tracker covers open, numbered jobs; ask Claude to add it.</div>', imp);
   var st = pipeStages(pj.items), ci = st.indexOf(pj.stage), gaps = pj.gaps || [];
   var waitOther = !/^Us/.test(pj.waiting||'');
-  var line = '<div class="pp-line">'+st.map(function(x, k){
+  var line = '<div class="jpp-line">'+st.map(function(x, k){
     var bad = pj.items.some(function(i){ return i.stage===x && i.status==='missing'; });
-    return '<div class="pp-st '+(k<ci?'on':k===ci?'cur':'')+(bad?' bad':'')+'" title="'+esc(x)+'"><i></i>'+esc(x)+'</div>';
+    return '<div class="jpp-st '+(k<ci?'on':k===ci?'cur':'')+(bad?' bad':'')+'" title="'+esc(x)+'"><i></i>'+esc(x)+'</div>';
   }).join('')+'</div>';
   var last = pj.last_change ? 'Last file change '+dt(pj.last_change)+(pj.days_since!=null ? ' ('+(pj.days_since===0?'today':pj.days_since===1?'1 day ago':pj.days_since+' days ago')+')' : '') : '';
-  var top = '<div class="pp-top">'+
-    '<div class="pp-box"><h4>Now at</h4><p><b>'+esc(pj.stage||'—')+'</b></p><div class="pp-sub">'+esc(pj.type_title||'')+'</div></div>'+
-    '<div class="pp-box act'+(waitOther?' wait':'')+'"><h4>Next action</h4><p>'+esc(pj.action||pj.next||'—')+'</p></div>'+
-    '<div class="pp-box"><h4>Waiting on</h4><p>'+esc(pj.waiting||'—')+'</p>'+(last?'<div class="pp-sub">'+esc(last)+'</div>':'')+'</div>'+
-    '<div class="pp-box"><h4>Paperwork gaps</h4>'+(pj.nofolder ? '<p>Not checked (no job folder found)</p>'
+  var top = '<div class="jpp-top">'+
+    '<div class="jpp-box"><h4>Now at</h4><p><b>'+esc(pj.stage||'—')+'</b></p><div class="jpp-sub">'+esc(pj.type_title||'')+'</div></div>'+
+    '<div class="jpp-box act'+(waitOther?' wait':'')+'"><h4>Next action</h4><p>'+esc(pj.action||pj.next||'—')+'</p></div>'+
+    '<div class="jpp-box"><h4>Waiting on</h4><p>'+esc(pj.waiting||'—')+'</p>'+(last?'<div class="jpp-sub">'+esc(last)+'</div>':'')+'</div>'+
+    '<div class="jpp-box"><h4>Paperwork gaps</h4>'+(pj.nofolder ? '<p>Not checked (no job folder found)</p>'
       : gaps.length ? '<p>'+esc(gaps.join(', '))+'</p>' : '<p>None</p>')+'</div>'+
   '</div>';
   var stages = st.map(function(x, k){
     var its = pj.items.filter(function(i){ return i.stage===x; });
     var f = its.filter(function(i){ return i.status==='done'; }).length, m = its.filter(function(i){ return i.status==='missing'; }).length;
     var tag = k<ci ? 'Passed' : k===ci ? 'Current stage' : 'Later';
-    return '<div class="pp-stage'+(k>ci?' later':'')+'"><div class="pp-sh"><b>'+esc(x)+'</b><span>'+tag+' · '+f+' of '+its.length+' found'+
+    return '<div class="jpp-stage'+(k>ci?' later':'')+'"><div class="jpp-sh"><b>'+esc(x)+'</b><span>'+tag+' · '+f+' of '+its.length+' found'+
       (m?' · <b style="color:var(--bad)">'+m+' not found</b>':'')+'</span></div>'+
       its.map(function(i){
         var l = PIPE_LBL[i.status] || [i.status, 'p-mute'];
-        return '<div class="pp-step"><span class="pill '+l[1]+'">'+esc(l[0])+'</span><div>'+esc(i.what)+
+        return '<div class="jpp-step"><span class="pill '+l[1]+'">'+esc(l[0])+'</span><div>'+esc(i.what)+
           (i.cond?' <em class="mut">(only '+esc(i.cond)+')</em>':'')+
           (i.how?'<small>How / where: '+esc(i.how)+'</small>':'')+
           (i.evidence?'<small>'+(i.status==='done'?'Found':'Note')+': '+esc(i.evidence)+'</small>':'')+'</div></div>';

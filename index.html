@@ -10857,8 +10857,9 @@ var PIPE = {};   // job_number -> tracker job (or null when it has none)
 var PIPE_LBL = {done:['Found','p-ok'], missing:['Not found','p-bad'], later:['Later','p-mute'], if_needed:['If needed','p-info'], na:['Not needed','p-mute']};
 function pipeStages(items){ var s = []; (items||[]).forEach(function(i){ if(s.indexOf(i.stage)<0) s.push(i.stage); }); return s; }
 function pipeHtml(pj){
+  var imp = isAdmin() ? '<label class="btn ghost sm" style="cursor:pointer">Import tracker data<input type="file" accept=".json,application/json" id="pipe-import" hidden></label>' : '';
   if(!pj) return card('Pipeline', null, '<div class="empty"><div class="big">◆</div>This job is not in the Job Checklist Tracker yet. '+
-    'The tracker covers open, numbered jobs; ask Claude to add it.</div>');
+    'The tracker covers open, numbered jobs; ask Claude to add it.</div>', imp);
   var st = pipeStages(pj.items), ci = st.indexOf(pj.stage), gaps = pj.gaps || [];
   var waitOther = !/^Us/.test(pj.waiting||'');
   var line = '<div class="pp-line">'+st.map(function(x, k){
@@ -10891,7 +10892,7 @@ function pipeHtml(pj){
     (pj.generated?' (checked '+esc(String(pj.generated).slice(0,10))+')':'')+
     (pj.folder?' · folder '+esc(pj.folder):'')+'. “Not found” means no matching file name in the job folder, not proof it does not exist.</div>';
   return card('Pipeline', pj.stage||'', '<div class="card-b">'+line+top+'</div><div class="card-b">'+stages+'</div>'+foot,
-    isAdmin() ? '<label class="btn ghost sm" style="cursor:pointer">Import tracker data<input type="file" accept=".json,application/json" id="pipe-import" hidden></label>' : '');
+    imp);
 }
 async function pipeLoad(jn){
   if(jn in PIPE) return PIPE[jn];

@@ -748,6 +748,29 @@ table select.bl-status{width:118px;min-width:118px}
 .p-bad{background:var(--bad-soft);color:var(--bad)}
 .p-info{background:var(--info-soft);color:var(--info)}
 .p-mute{background:#EDF1F0;color:var(--ink2)}
+/* Pipeline tab: the job's stages from the Job Checklist Tracker, as stations on a line */
+.pp-line{display:flex;align-items:flex-start;gap:0;margin:4px 0 2px;overflow-x:auto;padding:6px 2px 2px}
+.pp-st{flex:1 1 0;min-width:74px;position:relative;text-align:center;font-size:11.5px;color:var(--mute);padding-top:20px}
+.pp-st::before{content:"";position:absolute;top:7px;left:0;right:0;height:4px;background:var(--line)}
+.pp-st:first-child::before{left:50%}.pp-st:last-child::before{right:50%}
+.pp-st.on::before{background:var(--ok)}.pp-st.cur::before{background:linear-gradient(90deg,var(--ok) 50%,var(--line) 50%)}
+.pp-st i{position:absolute;top:0;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:3px solid var(--line);box-sizing:border-box}
+.pp-st.on i{border-color:var(--ok);background:var(--ok)}.pp-st.cur i{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 0 0 4px var(--ok-soft)}
+.pp-st.bad i{border-color:var(--bad)}.pp-st.cur{color:var(--ink);font-weight:650}
+.pp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0 4px}
+.pp-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pp-box h4{margin:0 0 3px;font-size:12px;font-weight:600;color:var(--mute)}
+.pp-box p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.pp-box .pp-sub{font-size:12px;color:var(--mute);margin-top:3px}
+.pp-box.act{border-left:3px solid var(--bad)}.pp-box.act.wait{border-left-color:var(--ok)}
+.pp-stage{border-top:1px solid var(--line);padding:10px 0 4px}
+.pp-sh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:4px}
+.pp-sh b{font-size:14px}.pp-sh span{font-size:12px;color:var(--mute)}
+.pp-step{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13.5px}
+.pp-step .pill{justify-self:start;align-self:start}
+.pp-step small{display:block;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.pp-stage.later{opacity:.75}
+@media(max-width:600px){.pp-step{grid-template-columns:1fr;gap:3px}}
 .p-teal{background:var(--accent-soft);color:var(--accent-dk)}
 
 .money{font-variant-numeric:tabular-nums}
@@ -3893,6 +3916,14 @@ function fail(where, e){
   toast(where+': '+friendlyDbError(e), true);
   return true;
 }
+/* app_settings minus the per-job pipeline rows ("pipeline:2026-050"), which
+   are large and only read when a job's Pipeline tab is opened */
+async function pullSettings(){
+  var r = await sb.from('app_settings').select('*').not('key', 'like', 'pipeline:%');
+  if(typeof splashTick === 'function') splashTick();
+  if(fail('Loading app_settings', r.error)) return [];
+  return r.data||[];
+}
 async function pull(table, order, asc){
   var q = sb.from(table).select('*');
   if(order) q = q.order(order,{ascending:asc!==false});
@@ -3934,7 +3965,7 @@ async function loadAll(){
     pull('invoices','issued_date',false), pull('payments','paid_date',false),
     pull('expenses','expense_date',false), pull('payables','due_date'),
     pull('billing_stages','seq'), pull('quotes','created_at',false),
-    pull('incidents','incident_date',false), pull('job_profit_loss'), pull('app_settings'),
+    pull('incidents','incident_date',false), pull('job_profit_loss'), pullSettings(),
     pull('equipment_usage','usage_date',false), pull('vehicle_usage','usage_date',false),
     pull('vehicle_maintenance','service_date',false),
     pull('kits','name'), pull('kit_items'), pull('kit_vehicles'),
@@ -10159,6 +10190,7 @@ VIEWS.jobs_after = function(){
       animSwap($('[data-jpanel="'+key+'"]'));
     };
   });
+  if($('#jpipe')) pipeFill();
   if($('#edit-job')) $('#edit-job').onclick = function(){ jobForm(jobOf(S.sel)); };
   if($('#jd-edit')) $('#jd-edit').onclick = function(){ jobForm(jobOf(S.sel)); };
   if($('#back-jobs')) $('#back-jobs').onclick = function(){ go('jobs'); };
@@ -10602,6 +10634,7 @@ function jobPage(id){
     '</div>'+
     '<div class="ptabs">'+
       ptab('summary','Summary', nextUp.length?String(nextUp.length):'')+
+      ptab('pipeline','Pipeline', (PIPE[j.job_number] && PIPE[j.job_number].stage) || '')+
       ptab('money','Money', (stages.length?stages.length+(isProf?' fees':' stages'):'')+
         (stages.length&&invs.length?' · ':'')+(invs.length?invs.length+' inv':''))+
       ptab('filings','Applications', openApps?openApps+' open':(apps.length?String(apps.length):''))+
@@ -10630,6 +10663,10 @@ function jobPage(id){
           (!j.parcel_no&&!j.locality?'<div class="hint">Not recorded yet — use Edit job to add it.</div>':'')+
           '</div>',undefined,'compact')+jobParcelsCard(id):'')+
       '</div></div>')+
+
+    /* ── Pipeline (from the Job Checklist Tracker) ─────────────── */
+    panel('pipeline', '<div id="jpipe" data-jn="'+esc(j.job_number||'')+'">'+
+      (j.job_number in PIPE ? pipeHtml(PIPE[j.job_number]) : card('Pipeline', null, '<div class="empty">Loading the pipeline…</div>'))+'</div>')+
 
     /* ── Money ─────────────────────────────────────────────────── */
     panel('money',
@@ -10808,6 +10845,86 @@ function jobAuthCell(j){
   if(!open && (j.status==='Completed' || j.predates_database)) return '<span class="mut">Not recorded</span>';
   return '<span class="pill p-warn">Not yet</span>'+
     (open?' <span class="mut">with Lands since '+esc(dt(open.submission_date))+'</span>':'');
+}
+/* ── Pipeline: where the job is at ──────────────────────────────────
+   Each job's start-to-finish checklist from the Job Checklist Tracker
+   artifact (stages, steps, found / not found in the job folder, next
+   action, who it waits on). Stored per job in app_settings as
+   "pipeline:<job no.>" and loaded only when the job is opened; an admin
+   refreshes them all by importing the tracker's data.json. */
+var PIPE_URL = 'https://claude.ai/artifact/Uf5rkKAdBtQk7FryTiEVaZ';
+var PIPE = {};   // job_number -> tracker job (or null when it has none)
+var PIPE_LBL = {done:['Found','p-ok'], missing:['Not found','p-bad'], later:['Later','p-mute'], if_needed:['If needed','p-info'], na:['Not needed','p-mute']};
+function pipeStages(items){ var s = []; (items||[]).forEach(function(i){ if(s.indexOf(i.stage)<0) s.push(i.stage); }); return s; }
+function pipeHtml(pj){
+  if(!pj) return card('Pipeline', null, '<div class="empty"><div class="big">◆</div>This job is not in the Job Checklist Tracker yet. '+
+    'The tracker covers open, numbered jobs; ask Claude to add it.</div>');
+  var st = pipeStages(pj.items), ci = st.indexOf(pj.stage), gaps = pj.gaps || [];
+  var waitOther = !/^Us/.test(pj.waiting||'');
+  var line = '<div class="pp-line">'+st.map(function(x, k){
+    var bad = pj.items.some(function(i){ return i.stage===x && i.status==='missing'; });
+    return '<div class="pp-st '+(k<ci?'on':k===ci?'cur':'')+(bad?' bad':'')+'" title="'+esc(x)+'"><i></i>'+esc(x)+'</div>';
+  }).join('')+'</div>';
+  var last = pj.last_change ? 'Last file change '+dt(pj.last_change)+(pj.days_since!=null ? ' ('+(pj.days_since===0?'today':pj.days_since===1?'1 day ago':pj.days_since+' days ago')+')' : '') : '';
+  var top = '<div class="pp-top">'+
+    '<div class="pp-box"><h4>Now at</h4><p><b>'+esc(pj.stage||'—')+'</b></p><div class="pp-sub">'+esc(pj.type_title||'')+'</div></div>'+
+    '<div class="pp-box act'+(waitOther?' wait':'')+'"><h4>Next action</h4><p>'+esc(pj.action||pj.next||'—')+'</p></div>'+
+    '<div class="pp-box"><h4>Waiting on</h4><p>'+esc(pj.waiting||'—')+'</p>'+(last?'<div class="pp-sub">'+esc(last)+'</div>':'')+'</div>'+
+    '<div class="pp-box"><h4>Paperwork gaps</h4>'+(pj.nofolder ? '<p>Not checked (no job folder found)</p>'
+      : gaps.length ? '<p>'+esc(gaps.join(', '))+'</p>' : '<p>None</p>')+'</div>'+
+  '</div>';
+  var stages = st.map(function(x, k){
+    var its = pj.items.filter(function(i){ return i.stage===x; });
+    var f = its.filter(function(i){ return i.status==='done'; }).length, m = its.filter(function(i){ return i.status==='missing'; }).length;
+    var tag = k<ci ? 'Passed' : k===ci ? 'Current stage' : 'Later';
+    return '<div class="pp-stage'+(k>ci?' later':'')+'"><div class="pp-sh"><b>'+esc(x)+'</b><span>'+tag+' · '+f+' of '+its.length+' found'+
+      (m?' · <b style="color:var(--bad)">'+m+' not found</b>':'')+'</span></div>'+
+      its.map(function(i){
+        var l = PIPE_LBL[i.status] || [i.status, 'p-mute'];
+        return '<div class="pp-step"><span class="pill '+l[1]+'">'+esc(l[0])+'</span><div>'+esc(i.what)+
+          (i.cond?' <em class="mut">(only '+esc(i.cond)+')</em>':'')+
+          (i.how?'<small>How / where: '+esc(i.how)+'</small>':'')+
+          (i.evidence?'<small>'+(i.status==='done'?'Found':'Note')+': '+esc(i.evidence)+'</small>':'')+'</div></div>';
+      }).join('')+'</div>';
+  }).join('');
+  var foot = '<div class="hint" style="padding:8px 14px 12px">From the <a href="'+PIPE_URL+'" target="_blank" rel="noopener">Job Checklist Tracker</a>'+
+    (pj.generated?' (checked '+esc(String(pj.generated).slice(0,10))+')':'')+
+    (pj.folder?' · folder '+esc(pj.folder):'')+'. “Not found” means no matching file name in the job folder, not proof it does not exist.</div>';
+  return card('Pipeline', pj.stage||'', '<div class="card-b">'+line+top+'</div><div class="card-b">'+stages+'</div>'+foot,
+    isAdmin() ? '<label class="btn ghost sm" style="cursor:pointer">Import tracker data<input type="file" accept=".json,application/json" id="pipe-import" hidden></label>' : '');
+}
+async function pipeLoad(jn){
+  if(jn in PIPE) return PIPE[jn];
+  var r = await sb.from('app_settings').select('value').eq('key', 'pipeline:'+jn).maybeSingle();
+  if(r.error){ fail('Loading the pipeline', r.error); return undefined; }
+  PIPE[jn] = r.data ? r.data.value : null;
+  return PIPE[jn];
+}
+async function pipeFill(){
+  var el = $('#jpipe'); if(!el) return;
+  var jn = el.dataset.jn, pj = await pipeLoad(jn);
+  if(pj===undefined || !el.isConnected) return;
+  el.innerHTML = pipeHtml(pj);
+  var tb = $('[data-jtab="pipeline"]');
+  if(tb && pj && pj.stage && !tb.querySelector('.c')) tb.insertAdjacentHTML('beforeend', '<span class="c">'+esc(pj.stage)+'</span>');
+  var inp = $('#pipe-import'); if(inp) inp.onchange = function(){ pipeImport(inp.files && inp.files[0]); };
+}
+/* data.json from the tracker artifact -> one app_settings row per job */
+async function pipeImport(file){
+  if(!file || !isAdmin()) return;
+  var d; try{ d = JSON.parse(await file.text()); }catch(e){ toast('That file is not the tracker data (JSON).', true); return; }
+  if(!d || !Array.isArray(d.jobs) || !d.types){ toast('That file is not the Job Checklist Tracker data.', true); return; }
+  var gen = String(d.generated||'').slice(0,10), uid = (S.user&&S.user.id)||null;
+  var rows = d.jobs.filter(function(j){ return j && j.key; }).map(function(j){
+    var v = Object.assign({}, j, {generated:gen}); return {key:'pipeline:'+j.key, value:v, updated_by:uid};
+  });
+  for(var i=0; i<rows.length; i+=10){
+    var r = await sb.from('app_settings').upsert(rows.slice(i, i+10));
+    if(fail('Saving the pipeline', r.error)) return;
+  }
+  PIPE = {};
+  toast('Pipeline updated for '+rows.length+' jobs (tracker checked '+gen+').');
+  pipeFill();
 }
 function jobDetailRows(j){
   function row(l,v){ return v==null||v===''?'':'<dt>'+esc(l)+'</dt><dd>'+v+'</dd>'; }

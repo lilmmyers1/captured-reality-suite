@@ -3893,6 +3893,42 @@ body.v2 .v2-two .hcard{background:none;border:0;border-radius:0;box-shadow:none}
 /* sign-in keeps its shape, takes the new colours */
 body.v2 .login .go,body.v2 #li-go{background:#1E2427;color:#fff}
 
+body.v2 .leaflet-control-layers{border:0;border-radius:9px;box-shadow:0 2px 8px rgba(30,36,39,.3);padding:2px 4px;font:600 13.5px Manrope,sans-serif;color:#1E2427} body.v2 .leaflet-control-layers-base{display:flex} body.v2 .leaflet-control-layers-base label{display:flex;align-items:center;min-height:36px;padding:0 9px;cursor:pointer} body.v2 .leaflet-control-layers-base label>span{display:flex;align-items:center;gap:6px} body.v2 .leaflet-control-layers-selector{accent-color:#1E2427;margin:0;top:0}
+/* ══ brand colours: warm ivory, charcoal, logo gold and silver, with the Suite's own
+   stage colours (blue, violet, gold, green) carrying the meaning ══ */
+body.v2{--bg:#FAF8F3;--sunk:#FBF9F5;--board:#EFEADF;--line:#E9E3D6;--line2:#D6CDBB;--gold:#C39B62;--accent-soft:#FAF1DE;--ink:#2C2C2E;--ink2:#46464A;--mute:#66645F;--faint:#726F69;
+  --blue:#2A6FA8;--violet:#7152A3;--green1:#1E7F56;--teal:#12757E;--amber:#96620F}
+@media(min-width:701px){
+  body.v2 .side{background:#F5F1E8;border-color:#E9E3D6} body.v2 .side-i:hover{background:#EBE4D5}
+  body.v2 .side-i.on{background:#2C2C2E} body.v2 .side-i.on svg{color:#F3D695!important}
+  body.v2 .side-g:nth-child(1) .side-i:not(.on) svg{color:#2A6FA8!important} body.v2 .side-g:nth-child(2) .side-i:not(.on) svg{color:#1E7F56!important} body.v2 .side-g:nth-child(3) .side-i:not(.on) svg{color:#A9772C!important} body.v2 .side-g:nth-child(4) .side-i:not(.on) svg{color:#7152A3!important}
+  body.v2 .top{background:rgba(250,248,243,.94)}
+  body.v2 :is(.dstats,.stats){border-top:0;gap:0} body.v2 :is(.dstat,.stat){position:relative;border-top:4px solid var(--h)!important}
+  body.v2 :is(.dstat,.stat):nth-child(6n+1){--h:#2A6FA8} body.v2 :is(.dstat,.stat):nth-child(6n+2){--h:#1E7F56} body.v2 :is(.dstat,.stat):nth-child(6n+3){--h:#C39B62} body.v2 :is(.dstat,.stat):nth-child(6n+4){--h:#7152A3} body.v2 :is(.dstat,.stat):nth-child(6n+5){--h:#12757E} body.v2 :is(.dstat,.stat):nth-child(6n){--h:#B4482E}
+  body.v2 :is(.dstat,.stat):first-child{padding-left:4px}
+}
+body.v2 #gnew,body.v2 .pact .btn.big:not(.ghost){background:#C39B62!important;color:#231C10!important} body.v2 #gnew:hover,body.v2 .pact .btn.big:not(.ghost):hover{background:#D3AE78!important}
+/* the survey line: every stage in its own colour */
+.v2-line{background:#2C2C2E} .v2-stn:hover{background:#353538} .v2-stn.on{background:#3A3A3E}
+.v2-stn:nth-child(1){--s:#C3CACB} .v2-stn:nth-child(2){--s:#74B5EA} .v2-stn:nth-child(3){--s:#BFA3F0} .v2-stn:nth-child(4){--s:#F3D695} .v2-stn:nth-child(5){--s:#74CFA3}
+.v2-stn path,.v2-stn.on path{stroke:var(--s)} .v2-stn .w{stroke:none;fill:color-mix(in srgb,var(--s) 13%,transparent)} .v2-stn.on .w{stroke:none;fill:color-mix(in srgb,var(--s) 34%,transparent)}
+.v2-sb b,.v2-stn.on .v2-sb b{color:var(--s)} .v2-stn{box-shadow:inset 0 0 0 0 var(--s);transition:background .25s,box-shadow .25s} .v2-stn.on{box-shadow:inset 0 -5px 0 0 var(--s)} .v2-sb span{color:#CBC8C1}
+/* section rules */
+.v2-sh{border-color:var(--h,#C39B62);border-bottom-width:3px} .v2-need .v2-sh{--h:#B4482E} .v2-wxs .v2-sh{--h:#2A6FA8} .v2-stack .v2-sec:first-child .v2-sh{--h:#1E7F56} .v2-stack .v2-sec:last-child .v2-sh{--h:#C39B62}
+body.v2 .v2-two>.hcard .hcard-h{border-bottom:3px solid #7152A3} body.v2 .v2-two.one>.hcard .hcard-h{border-color:#12757E}
+.v2-week section{border-top-width:4px} .v2-week section:nth-child(1){border-color:#1E7F56} .v2-week section:nth-child(2){border-color:#B4482E} .v2-week section:nth-child(3){border-color:#2A6FA8} .v2-week section:nth-child(4){border-color:#C39B62}
+.v2-pil div:nth-child(1) b{color:#1E7F56} .v2-pil div:nth-child(2) b{color:#96620F} .v2-pil div:nth-child(3) b{color:#2A6FA8}
+.v2-tag.us{background:#8A5F1B} .v2-tag.them{background:#DDEAF5;color:#1F5684} .v2-nx em{color:#8A5F1B} .v2-jr:hover{background:#FBF6EA} .v2-bar{background:#EFEADF} .v2-bar i:not(.late){background:#2A6FA8}
+.v2-wd .v2-wxi,.v2-wxi{color:#C88A1D} .v2-wd:not(.bad) .v2-wxi:has(.v2-drops),.v2-cw .v2-wxi:has(.v2-drops),.v2-pw .v2-wxi:has(.v2-drops){color:#2A6FA8}
+.v2-c{background:#E7E1D4} .v2-c.present{background:#2B8059} .v2-c.absent{background:none;box-shadow:inset 0 0 0 2px #B4482E} .v2-c:is(.hol,.holiday){background:#F0D9A8} .v2-c:is(.vacation,.leave){background:#5C8FBD}
+/* pipeline: green behind, gold where it is now */
+.v2-pl{border-color:#C39B62} .v2-tr:before{background:#E2DBCC} .v2-tr:after{background:#2B8059} .v2-tr span i{background:#FAF8F3;border-color:#CFC6B4} .v2-tr .on i{background:#2B8059;border-color:#2B8059} .v2-tr .cur i{background:#F3D695;border-color:#8A5F1B} .v2-tr .bad.on i{background:#fff;border-color:#B4482E} .v2-tr .bad.cur i{border-color:#B4482E}
+.v2-ring{background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(#2B8059 calc(var(--p)*1%),#E9E3D6 0)}
+.v2-types button:hover{background:#2C2C2E;border-color:#2C2C2E} .v2-types button{border-top:4px solid var(--t,#C39B62)} .v2-types button:nth-child(5n+1){--t:#2A6FA8} .v2-types button:nth-child(5n+2){--t:#1E7F56} .v2-types button:nth-child(5n+3){--t:#C39B62} .v2-types button:nth-child(5n+4){--t:#7152A3} .v2-types button:nth-child(5n){--t:#12757E}
+.v2-off button:hover{background:#F1EBDD} .v2-pin.area span{background:#2A6FA8;border:2px dashed #fff} .v2-mk .ar{background:#2A6FA8;border:1.5px dashed #fff;box-shadow:0 0 0 1px #2A6FA8}
+body.v2 .cal-cell:hover,body.v2 .cal-cell.cal-out{background:#FBF9F5} body.v2 .cal-cell.cal-sel{background:#FAF1DE!important} body.v2 .cal-cell.cal-hol{background:#FCF4E1}
+body.v2 [data-csel][style],body.v2 [data-jsel][style],body.v2 .jd-row[style*="inset"],body.v2 .cr-row[style*="inset"],body.v2 .md-row[style*="inset"],body.v2 .ad-row[style*="inset"]{background:#FAF1DE!important}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -23920,13 +23956,13 @@ async function v2Load(){
     v2Quiet(sb.from('app_settings').select('key,value').like('key','pipeline:marks:%')),
     v2Quiet(sb.from('job_checks').select('*').order('checked_at',{ascending:true})),
     v2Quiet(sb.from('job_places').select('*')),
-    v2Quiet(sb.from('app_settings').select('key,value').eq('key','push_public_key'))
+    v2Quiet(sb.from('app_settings').select('key,value').in('key',['push_public_key','map_satellite_key']))
   ]);
   V2.pipes = {}; (r[0]||[]).forEach(function(x){ if(x.key.indexOf('pipeline:marks:')<0) V2.pipes[x.key.slice(9)] = x; });
   V2.marks = {}; (r[1]||[]).forEach(function(x){ V2.marks[x.key.slice(15)] = x.value||{}; });
   V2.checks = {}; (r[2]||[]).forEach(function(x){ V2.checks[x.job_id] = x; });
   V2.places = {}; (r[3]||[]).forEach(function(x){ V2.places[x.job_id] = x; });
-  V2.pushKey = r[4] && r[4][0] ? String(r[4][0].value).replace(/"/g,'') : null;
+  var ks = {}; (r[4]||[]).forEach(function(x){ ks[x.key] = String(x.value).replace(/"/g,''); }); V2.pushKey = ks.push_public_key||null; V2.satKey = ks.map_satellite_key||null;
   V2.ready = true;
 }
 var v2LoadAll0 = loadAll;
@@ -24330,8 +24366,8 @@ VIEWS.jobs_after = function(){
 
 var V2_BELIZE = {"type":"Feature","id":"084","properties":{},"geometry":{"type":"MultiPolygon","coordinates":[[[[-89.1603,17.815],[-89.1603,17.9012],[-89.1531,17.9417],[-89.1315,17.9704],[-89.0487,17.9991],[-89.0271,17.9923],[-89.0127,17.9772],[-88.9983,17.962],[-88.9803,17.9501],[-88.9695,17.9484],[-88.9551,17.9501],[-88.9479,17.9484],[-88.9335,17.9197],[-88.9191,17.9113],[-88.8795,17.8877],[-88.8723,17.891],[-88.8651,17.8995],[-88.8615,17.9214],[-88.8579,17.9282],[-88.8039,17.9653],[-88.7967,17.9755],[-88.7823,18.0143],[-88.7751,18.0244],[-88.7607,18.0363],[-88.7499,18.043],[-88.7355,18.0514],[-88.7283,18.0666],[-88.7247,18.0768],[-88.7211,18.1004],[-88.7175,18.1105],[-88.6923,18.1494],[-88.6887,18.1612],[-88.6923,18.1747],[-88.6959,18.1781],[-88.6671,18.1984],[-88.6383,18.2119],[-88.6275,18.2203],[-88.6167,18.2355],[-88.6131,18.2473],[-88.6131,18.2507],[-88.6131,18.2659],[-88.6095,18.2828],[-88.5987,18.2997],[-88.5663,18.3334],[-88.5555,18.352],[-88.5519,18.3638],[-88.5483,18.3892],[-88.5375,18.4128],[-88.5339,18.4432],[-88.5267,18.4533],[-88.5195,18.4618],[-88.4907,18.4837],[-88.4799,18.4837],[-88.4691,18.4787],[-88.4583,18.4753],[-88.4511,18.477],[-88.4295,18.4837],[-88.4187,18.4888],[-88.4115,18.4905],[-88.4079,18.4888],[-88.3971,18.4803],[-88.3899,18.4753],[-88.3863,18.477],[-88.3791,18.4803],[-88.3719,18.482],[-88.3107,18.482],[-88.3035,18.482],[-88.3035,18.477],[-88.2855,18.4635],[-88.3071,18.4381],[-88.3827,18.3858],[-88.3899,18.3706],[-88.3791,18.3554],[-88.3647,18.3537],[-88.3179,18.3757],[-88.3215,18.3605],[-88.3323,18.3453],[-88.3539,18.3166],[-88.3611,18.3081],[-88.3575,18.303],[-88.3503,18.3047],[-88.3431,18.3098],[-88.3251,18.3284],[-88.2927,18.3503],[-88.2747,18.3588],[-88.2603,18.3605],[-88.2351,18.3588],[-88.2063,18.3453],[-88.1955,18.3402],[-88.1739,18.3436],[-88.1415,18.3638],[-88.1091,18.374],[-88.0983,18.3757],[-88.0911,18.3723],[-88.0947,18.3571],[-88.0983,18.3486],[-88.1199,18.3334],[-88.1415,18.325],[-88.1451,18.3199],[-88.1451,18.3098],[-88.1379,18.3064],[-88.1307,18.3098],[-88.1235,18.3216],[-88.1163,18.3284],[-88.1055,18.3318],[-88.0947,18.3334],[-88.0911,18.3284],[-88.0839,18.2102],[-88.0911,18.119],[-88.0947,18.1021],[-88.1091,18.0785],[-88.1127,18.0633],[-88.1487,17.9721],[-88.1667,17.9603],[-88.2099,17.8826],[-88.2027,17.8556],[-88.2135,17.7728],[-88.2387,17.6901],[-88.2459,17.6732],[-88.2711,17.6445],[-88.2819,17.6259],[-88.2891,17.604],[-88.2819,17.5803],[-88.2711,17.5685],[-88.2351,17.5499],[-88.2279,17.5364],[-88.2171,17.528],[-88.1775,17.5195],[-88.1667,17.5128],[-88.1811,17.4925],[-88.2063,17.4925],[-88.2315,17.4959],[-88.2423,17.4875],[-88.2459,17.4723],[-88.2603,17.4233],[-88.2855,17.3389],[-88.2963,17.2376],[-88.2963,17.2173],[-88.2999,17.1785],[-88.2927,17.1565],[-88.2891,17.1379],[-88.2891,17.1362],[-88.2891,17.1261],[-88.2819,17.1042],[-88.2783,17.0906],[-88.2711,17.0856],[-88.2495,17.0788],[-88.2351,17.0636],[-88.2279,17.0451],[-88.2243,17.0231],[-88.2207,16.991],[-88.2135,16.9674],[-88.2171,16.9556],[-88.2243,16.9522],[-88.2315,16.9539],[-88.2423,16.9505],[-88.2531,16.9404],[-88.2675,16.9252],[-88.2783,16.9066],[-88.2819,16.8914],[-88.2783,16.8728],[-88.2603,16.8441],[-88.2567,16.8255],[-88.2531,16.8255],[-88.2495,16.8239],[-88.2459,16.8188],[-88.2495,16.8137],[-88.2531,16.812],[-88.2639,16.8137],[-88.2711,16.8137],[-88.2819,16.8036],[-88.2891,16.7968],[-88.2891,16.7884],[-88.2927,16.7833],[-88.2963,16.7783],[-88.2999,16.7715],[-88.3035,16.7614],[-88.3035,16.7496],[-88.2999,16.7344],[-88.2963,16.7242],[-88.3071,16.6533],[-88.3107,16.6415],[-88.3215,16.633],[-88.3323,16.6212],[-88.3431,16.579],[-88.3467,16.5672],[-88.3503,16.5503],[-88.3431,16.525],[-88.3503,16.5148],[-88.3575,16.5064],[-88.3611,16.5064],[-88.3647,16.5216],[-88.3359,16.6347],[-88.3179,16.6516],[-88.3107,16.6617],[-88.3359,16.6499],[-88.3647,16.5841],[-88.3863,16.5587],[-88.3791,16.5587],[-88.3647,16.552],[-88.3719,16.5486],[-88.3791,16.5469],[-88.3827,16.5486],[-88.3935,16.552],[-88.3899,16.5435],[-88.3899,16.5385],[-88.3827,16.5385],[-88.3719,16.5385],[-88.3719,16.5317],[-88.3827,16.525],[-88.3899,16.5148],[-88.3935,16.503],[-88.3899,16.498],[-88.3863,16.4912],[-88.4043,16.476],[-88.4259,16.4372],[-88.4439,16.4287],[-88.4475,16.4237],[-88.4475,16.4],[-88.4475,16.395],[-88.4547,16.3916],[-88.4583,16.3916],[-88.4619,16.3933],[-88.4619,16.395],[-88.4691,16.3899],[-88.4691,16.3882],[-88.4727,16.3865],[-88.4763,16.3814],[-88.4871,16.3511],[-88.4943,16.346],[-88.5015,16.3426],[-88.5267,16.3088],[-88.5303,16.3038],[-88.5339,16.2903],[-88.5375,16.2852],[-88.5375,16.2818],[-88.5375,16.2734],[-88.5375,16.2717],[-88.5411,16.27],[-88.5483,16.2717],[-88.5519,16.2717],[-88.5555,16.2683],[-88.5663,16.2666],[-88.5699,16.2632],[-88.5735,16.2599],[-88.5771,16.2447],[-88.5771,16.2852],[-88.5843,16.2852],[-88.5915,16.2632],[-88.6059,16.2599],[-88.6203,16.2683],[-88.6275,16.2818],[-88.6311,16.2869],[-88.6383,16.2886],[-88.6455,16.2869],[-88.6491,16.2852],[-88.6527,16.2818],[-88.6527,16.2649],[-88.6527,16.2582],[-88.6599,16.2548],[-88.6959,16.2514],[-88.6995,16.2464],[-88.7067,16.243],[-88.7139,16.2379],[-88.7247,16.2362],[-88.7391,16.2295],[-88.7427,16.2143],[-88.7427,16.1754],[-88.7463,16.1552],[-88.7535,16.14],[-88.7679,16.1298],[-88.7859,16.1265],[-88.7931,16.1248],[-88.7967,16.118],[-88.8039,16.1113],[-88.8075,16.0927],[-88.8147,16.0876],[-88.8219,16.0843],[-88.8327,16.0792],[-88.8435,16.0707],[-88.8471,16.0657],[-88.8507,16.0589],[-88.8543,16.0471],[-88.8543,16.037],[-88.8579,16.0285],[-88.8831,16.0201],[-88.9011,16.0116],[-88.9155,15.9981],[-88.9263,15.9846],[-88.9299,15.9593],[-88.9119,15.9171],[-88.9155,15.8934],[-88.9515,15.8799],[-89.0415,15.9019],[-89.0739,15.9019],[-89.1027,15.8968],[-89.1783,15.9002],[-89.1963,15.8934],[-89.2035,15.8918],[-89.2179,15.8884],[-89.2251,15.8833],[-89.2287,15.8816],[-89.2359,15.8934],[-89.2359,15.907],[-89.2359,15.9542],[-89.2071,16.1856],[-89.1927,16.3933],[-89.1855,16.4963],[-89.1675,16.7766],[-89.1495,17.0366],[-89.1495,17.3203],[-89.1567,17.5989],[-89.1603,17.815]]],[[[-87.8391,17.3878],[-87.8247,17.3997],[-87.8139,17.3811],[-87.7959,17.3338],[-87.8031,17.3254],[-87.8031,17.3152],[-87.8031,17.2916],[-87.8103,17.2916],[-87.8103,17.3034],[-87.8103,17.3068],[-87.8175,17.3051],[-87.8211,17.3017],[-87.8211,17.2983],[-87.8247,17.2916],[-87.8247,17.3524],[-87.8283,17.3777],[-87.8391,17.3878]]],[[[-87.8283,17.5449],[-87.8175,17.5449],[-87.8031,17.5415],[-87.7887,17.5314],[-87.7815,17.5128],[-87.7887,17.4976],[-87.8067,17.4571],[-87.8211,17.4402],[-87.8319,17.4233],[-87.8463,17.4149],[-87.8643,17.4301],[-87.8751,17.4132],[-87.8895,17.403],[-87.9003,17.3912],[-87.9075,17.3676],[-87.9147,17.322],[-87.9147,17.3152],[-87.9219,17.3051],[-87.9255,17.2933],[-87.9255,17.2781],[-87.9399,17.2916],[-87.9363,17.295],[-87.9363,17.2983],[-87.9363,17.3017],[-87.9327,17.3068],[-87.9327,17.327],[-87.9219,17.3625],[-87.9183,17.4098],[-87.9111,17.4267],[-87.8967,17.4385],[-87.8787,17.4503],[-87.8571,17.4706],[-87.8499,17.4706],[-87.8355,17.4655],[-87.8211,17.4638],[-87.8103,17.4723],[-87.8031,17.4925],[-87.8031,17.5128],[-87.8103,17.5263],[-87.8211,17.5162],[-87.8319,17.5111],[-87.8391,17.5128],[-87.8391,17.5179],[-87.8283,17.5449]]],[[[-88.0767,17.6411],[-88.0623,17.631],[-88.0551,17.6057],[-88.0443,17.5533],[-88.0515,17.5533],[-88.0551,17.5634],[-88.0659,17.5871],[-88.0767,17.6411]]],[[[-88.1595,17.6833],[-88.1379,17.6918],[-88.0839,17.7289],[-88.0695,17.734],[-88.0803,17.7019],[-88.1019,17.6816],[-88.1343,17.6715],[-88.1667,17.6698],[-88.1667,17.6732],[-88.1667,17.6766],[-88.1595,17.6833]]],[[[-87.9147,18.0261],[-87.9075,18.0261],[-87.9147,17.9822],[-87.9363,17.9434],[-87.9651,17.913],[-88.0083,17.9029],[-88.0083,17.9096],[-87.9975,17.9096],[-87.9939,17.9096],[-87.9579,17.9349],[-87.9471,17.9518],[-87.9399,17.9772],[-87.9579,17.9772],[-87.9507,18.0075],[-87.9327,18.07],[-87.9327,18.0751],[-87.9255,18.0785],[-87.9219,18.0835],[-87.9219,18.0903],[-87.9183,18.1004],[-87.9039,18.1528],[-87.8967,18.1629],[-87.8787,18.1561],[-87.8571,18.1696],[-87.8463,18.1561],[-87.8499,18.1342],[-87.8607,18.1224],[-87.8679,18.1105],[-87.8895,18.0565],[-87.9003,18.0396],[-87.9075,18.043],[-87.9147,18.0464],[-87.9147,18.0363],[-87.9183,18.0278],[-87.9255,18.0227],[-87.9327,18.0194],[-87.9327,18.0126],[-87.9255,17.9974],[-87.9183,18.0109],[-87.9147,18.0177],[-87.9147,18.0261]]],[[[-88.0947,17.5179],[-88.0767,17.5043],[-88.0695,17.4908],[-88.0695,17.4807],[-88.0731,17.4756],[-88.0731,17.4706],[-88.0767,17.4604],[-88.0839,17.4621],[-88.0875,17.4706],[-88.0875,17.4908],[-88.0875,17.4959],[-88.0983,17.4942],[-88.1055,17.4976],[-88.1127,17.5043],[-88.1127,17.5094],[-88.1163,17.5128],[-88.1163,17.5195],[-88.1091,17.5229],[-88.0947,17.5179]]],[[[-87.9687,18.0903],[-87.9651,18.0937],[-87.9615,18.0903],[-87.9615,18.0802],[-87.9723,18.0734],[-87.9831,18.0717],[-87.9831,18.0768],[-87.9759,18.0869],[-87.9723,18.0903],[-87.9687,18.0903]]],[[[-87.9399,18.119],[-87.9363,18.1139],[-87.9363,18.1038],[-87.9435,18.0937],[-87.9507,18.0869],[-87.9543,18.0886],[-87.9543,18.0937],[-87.9579,18.097],[-87.9543,18.1004],[-87.9507,18.1038],[-87.9435,18.1072],[-87.9435,18.1139],[-87.9399,18.1173],[-87.9399,18.119]]],[[[-87.8787,18.2085],[-87.8751,18.2068],[-87.8751,18.2017],[-87.8751,18.1967],[-87.8787,18.1865],[-87.8895,18.1764],[-87.8931,18.1798],[-87.8895,18.1967],[-87.8859,18.2034],[-87.8823,18.2017],[-87.8823,18.2034],[-87.8859,18.2068],[-87.8859,18.2085],[-87.8823,18.2085],[-87.8787,18.2085]]]]}};
 /* ── Job map ──────────────────────────────────────────────────────── */
-function v2Utm(E,N){                                   // UTM zone 16N to latitude and longitude
-  var a=6378137,f=1/298.257223563,k=.9996,e2=f*(2-f),ep=e2/(1-e2),x=E-500000,m=N/k,mu=m/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+function v2Utm(E,N,sa,sf){                                   // UTM zone 16N to latitude and longitude
+  var a=sa||6378137,f=sf||1/298.257223563,k=.9996,e2=f*(2-f),ep=e2/(1-e2),x=E-500000,m=N/k,mu=m/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256)),e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
   var p=mu+(3*e1/2-27*e1*e1*e1/32)*Math.sin(2*mu)+(21*e1*e1/16-55*Math.pow(e1,4)/32)*Math.sin(4*mu)+(151*e1*e1*e1/96)*Math.sin(6*mu);
   var C=ep*Math.pow(Math.cos(p),2),T=Math.pow(Math.tan(p),2),n=a/Math.sqrt(1-e2*Math.pow(Math.sin(p),2)),R=a*(1-e2)/Math.pow(1-e2*Math.pow(Math.sin(p),2),1.5),D=x/(n*k);
   var la=p-(n*Math.tan(p)/R)*(D*D/2-(5+3*T+10*C-4*C*C-9*ep)*Math.pow(D,4)/24+(61+90*T+298*C+45*T*T-252*ep-3*C*C)*Math.pow(D,6)/720);
@@ -24340,8 +24376,35 @@ function v2Utm(E,N){                                   // UTM zone 16N to latitu
 }
 /* towns, for jobs that only say where they are in words. Shown as "area only". */
 var V2_TOWNS = [['spanish lookout',17.243,-88.993],['santa elena',17.163,-89.063],['san ignacio',17.156,-89.071],['belmopan',17.251,-88.759],['teakettle',17.225,-88.859],['punta gorda',16.098,-88.810],['ambergris',17.921,-87.961],['san pedro',17.921,-87.961],['ladyville',17.558,-88.304],['caye chapel',17.700,-88.042],['hattieville',17.461,-88.392],['burrell boom',17.568,-88.406],['belize city',17.499,-88.198],['caribbean shores',17.512,-88.196],['corozal',18.394,-88.389],['san antonio road',17.105,-89.040],['orange walk',18.081,-88.563]];
+/* NAD27 (Central America) to WGS84, the published 3-value shift: good to roughly 10 to 25 m */
+function v2Nad27(E,N){
+  var p = v2Utm(E,N,6378206.4,1/294.9786982), R = Math.PI/180, la = p.lat*R, lo = p.lon*R, a = 6378206.4, f = 1/294.9786982, e2 = f*(2-f), n = a/Math.sqrt(1-e2*Math.pow(Math.sin(la),2));
+  var X = n*Math.cos(la)*Math.cos(lo), Y = n*Math.cos(la)*Math.sin(lo)+125, Z = n*(1-e2)*Math.sin(la)+194;
+  var A = 6378137, F = 1/298.257223563, k2 = F*(2-F), q = Math.sqrt(X*X+Y*Y), t = Math.atan2(Z, q*(1-k2));
+  for(var i=0;i<6;i++){ var M = A/Math.sqrt(1-k2*Math.pow(Math.sin(t),2)); t = Math.atan2(Z+k2*M*Math.sin(t), q); }
+  return {lat:t/R, lon:Math.atan2(Y,X)/R};
+}
+function v2ReadXY(a, b, sys){
+  var x = Number(String(a||'').replace(/[, ]/g,'')), y = Number(String(b||'').replace(/[, ]/g,''));
+  if(!isFinite(x) || !isFinite(y) || !x || !y) return null;
+  var g = sys==='ll' ? {lat:x, lon:y>0?-y:y} : sys==='nad27' ? v2Nad27(x,y) : v2Utm(x,y);
+  return g.lat>15.7 && g.lat<18.7 && g.lon>-89.4 && g.lon<-87.3 ? g : null;                 // must land in Belize
+}
+function v2PinForm(id){
+  openModal('Pin for '+jobNum(id), '<p class="hint" style="margin:0 0 12px">Type a point on the job, or tap its place on the map.</p>'+
+    fld('Coordinates in','_sys',{value:'wgs', options:[{v:'wgs',t:'UTM 16N, WGS84 (Emlid)'},{v:'nad27',t:'UTM 16N, NAD27 (Lands plans)'},{v:'ll',t:'Latitude and longitude'}]})+
+    '<div class="g2">'+fld('Easting or latitude','_x',{ph:'280559.14'})+fld('Northing or longitude','_y',{ph:'1898047.03'})+'</div>',
+    '<button class="btn ghost" id="pf-x">Cancel</button><div class="sp"></div><button class="btn ghost" id="pf-tap">Tap the map instead</button><button class="btn" id="pf-s">Save pin</button>');
+  $('#pf-x').onclick = closeModal;
+  $('#pf-tap').onclick = function(){ closeModal(); V2.arm(id); };
+  $('#pf-s').onclick = async function(){
+    var d = formData(), g = v2ReadXY(d._x, d._y, d._sys);
+    if(!g){ toast('Those coordinates do not land in Belize. Check the numbers and the system.', true); return; }
+    if(await v2Place(id, g.lat, g.lon, d._sys==='nad27'?'nad27':'typed')){ closeModal(); toast(jobNum(id)+' is on the map'); V2.focus = id; render(); }
+  };
+}
 function v2Where(j){
-  var p = V2.places[j.id]; if(p) return {lat:Number(p.lat), lon:Number(p.lon), k:'pin', t:p.source==='field'?'Position from the field':'Pinned by hand'};
+  var p = V2.places[j.id]; if(p) return {lat:Number(p.lat), lon:Number(p.lon), k:'pin', t:{field:'Position from the field', typed:'From typed coordinates', nad27:'From NAD27 coordinates, within about 25 m'}[p.source]||'Pinned by hand'};
   var pts = (S.pillarPoints||[]).filter(function(x){ return x.job_id===j.id && x.easting && x.northing; });
   if(pts.length){ var u = v2Utm(pts.reduce(function(a,x){return a+Number(x.easting);},0)/pts.length, pts.reduce(function(a,x){return a+Number(x.northing);},0)/pts.length); return {lat:u.lat, lon:u.lon, k:'pin', t:'From its pillars'}; }
   var d = (S.pillarPlans||[]).filter(function(x){ return x.job_id===j.id && x.min_x>200000 && x.min_x<450000 && x.min_y>1700000; })[0];
@@ -24358,7 +24421,7 @@ VIEWS.map = function(){
   var js = S.jobs.filter(function(j){ var s = stageOf(j); return s>=0 && s<4; }), on = js.filter(v2Where), off = js.filter(function(j){ return !v2Where(j); });
   return phead('Job map', on.length+' of '+js.length+' open jobs on the map', '')+
     '<div class="v2-map"><div id="v2-mapbox" role="region" aria-label="Map of jobs"></div><aside><div class="v2-mk">'+STAGES.slice(0,4).map(function(s){ return '<span><i style="background:'+s.c+'"></i>'+esc(s.t)+'</span>'; }).join('')+'<span><i class="ar"></i>Area only</span><span><i class="pi"></i>Pillar set or found</span></div>'+
-      '<div id="v2-mi"></div>'+(off.length?'<h3>Not on the map yet <em>'+off.length+'</em></h3><p class="v2-hint">Pick one, then tap its place on the map.</p><div class="v2-off">'+off.map(function(j){ return '<button type="button" data-place="'+j.id+'"><b>'+esc(j.job_number)+'</b><span>'+esc(j.title||'')+'</span></button>'; }).join('')+'</div>':'')+'</aside></div>';
+      '<div id="v2-mi"></div>'+(off.length?'<h3>Not on the map yet <em>'+off.length+'</em></h3><p class="v2-hint">Pick one, then type its coordinates or tap its place.</p><div class="v2-off">'+off.map(function(j){ return '<button type="button" data-place="'+j.id+'"><b>'+esc(j.job_number)+'</b><span>'+esc(j.title||'')+'</span></button>'; }).join('')+'</div>':'')+'</aside></div>';
 };
 VIEWS.map_after = function(){
   var box = $('#v2-mapbox'); if(!box) return;
@@ -24368,8 +24431,13 @@ VIEWS.map_after = function(){
     var L = window.L, m = V2.map = L.map(box,{zoomControl:true, attributionControl:true, zoomAnimation:!V2_CALM}).setView([17.2,-88.75], 9);
     m.attributionControl.setPrefix('');
     var land = L.geoJSON(V2_BELIZE,{style:{color:'#7F918B', weight:1.2, fillColor:'#FFFFFF', fillOpacity:.9}, interactive:false}).addTo(m);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap contributors'})
-      .on('tileload', function(){ if(land){ land.remove(); land = null; } }).addTo(m);      // the plain outline is only a stand-in until the real map shows
+    var bare = function(){ if(land){ land.remove(); land = null; } };                       // the plain outline is only a stand-in until the real map shows
+    var road = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap contributors'}).on('tileload', bare);
+    var sat = !V2.satKey ? null : L.tileLayer('https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token='+encodeURIComponent(V2.satKey),{maxZoom:20, maxNativeZoom:18, attribution:'Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community'}).on('tileload', bare);
+    var base = 'map'; try{ base = localStorage.getItem('cr.map.base')||'map'; }catch(e){}
+    (base==='sat' && sat ? sat : road).addTo(m);
+    if(sat) L.control.layers({'Map':road, 'Satellite':sat}, null, {collapsed:false, position:'topright'}).addTo(m);
+    m.on('baselayerchange', function(e){ try{ localStorage.setItem('cr.map.base', e.layer===sat?'sat':'map'); }catch(x){} });
     var groups = {};
     S.jobs.forEach(function(j){ var s = stageOf(j); if(s<0||s>3) return; var w = v2Where(j); if(!w) return; var k = w.k==='area' ? w.lat+','+w.lon : j.id; (groups[k] = groups[k]||{w:w, l:[]}).l.push(j); });
     var show = function(g){
@@ -24386,9 +24454,9 @@ VIEWS.map_after = function(){
       L.circleMarker([u.lat,u.lon],{radius:5, color:'#1E2427', weight:1.5, fillColor:'#E8C583', fillOpacity:1}).bindTooltip((p.pillar_no||'Pillar')+' · '+tc(p.status)+' · '+jobNum(p.job_id)).addTo(m); });
     V2.focus = null;
     m.on('click', async function(e){ if(!V2.placing) return; var id = V2.placing; V2.placing = null; box.classList.remove('placing'); if(await v2Place(id, e.latlng.lat, e.latlng.lng, 'hand')){ toast(jobNum(id)+' is on the map'); V2.focus = id; render(); } });
-    var arm = function(id){ V2.placing = id; box.classList.add('placing'); toast('Tap the map where '+jobNum(id)+' is'); };
-    function wire(){ $$('[data-place]').forEach(function(b){ b.onclick = function(){ arm(b.dataset.place); }; }); $$('[data-mgo]').forEach(function(b){ b.onclick = function(){ go('jobs', b.dataset.mgo); }; }); }
-    wire(); if(V2.placing) arm(V2.placing);
+    var arm = V2.arm = function(id){ V2.placing = id; box.classList.add('placing'); toast('Tap the map where '+jobNum(id)+' is'); };
+    function wire(){ $$('[data-place]').forEach(function(b){ b.onclick = function(){ v2PinForm(b.dataset.place); }; }); $$('[data-mgo]').forEach(function(b){ b.onclick = function(){ go('jobs', b.dataset.mgo); }; }); }
+    wire(); if(V2.placing){ var pid = V2.placing; V2.placing = null; v2PinForm(pid); }
     setTimeout(function(){ try{ m.invalidateSize(); }catch(e){} }, 60);
   }catch(e){ console.error('[Suite] map', e); box.innerHTML = '<div class="v2-none">The map could not load. The rest of the Suite works as normal.</div>'; }
 };

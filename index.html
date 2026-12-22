@@ -3717,7 +3717,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 /* ══ VERSION 2 — the new look. Loaded after the original styles. ══ */
 body.v2{--bg:#F1F4F3;--card:#FFFFFF;--sunk:#F6F8F7;--board:#E6EBE9;--ink:#1E2427;--ink2:#3C484D;--mute:#56636A;--faint:#69767C;--line:#DFE5E3;--line2:#C6CFCC;
-  --accent:#7A5A1E;--accent-dk:#6A4D18;--accent-soft:#F5EDDB;--gold:#E8C583;--ok:#2F6B57;--ok-soft:#E1EEE9;--warn:#8A5A0C;--bad:#A8401C;--bad-soft:#F8E8E1;
+  --accent:#7A5A1E;--accent-dk:#6A4D18;--accent-soft:#EAF1F7;--gold:#E8C583;--ok:#2F6B57;--ok-soft:#E1EEE9;--warn:#8A5A0C;--bad:#A8401C;--bad-soft:#F8E8E1;
   --shadow:0 1px 2px rgba(30,36,39,.06);--shadow-lg:0 2px 6px rgba(30,36,39,.07),0 18px 40px -18px rgba(30,36,39,.3);background:var(--bg)}
 body.v2 h1,body.v2 h2,body.v2 h3,body.v2 .hcard-h h2,body.v2 .phead h1{font-family:Sora,Manrope,sans-serif;font-weight:600;letter-spacing:-.02em}
 /* buttons: charcoal does the main thing, outlines do the rest */
@@ -3795,8 +3795,8 @@ body.v2 .cal-cell.cal-out{background:#F8FAF9;opacity:1} body.v2 .cal-cell.cal-ou
 body.v2 .cal-daynum{font-family:Sora,sans-serif;font-size:17px!important;font-weight:600}
 body.v2 .cal-cell.cal-today .cal-daynum{background:#1E2427;color:#fff;border-radius:8px;padding:2px 8px;margin:-2px -4px!important}
 body.v2 .cal-todaytag{display:none}
-body.v2 .cal-cell.cal-sel{background:#F5EDDB!important;box-shadow:inset 0 0 0 2px #A67C2E!important}
-body.v2 .cal-cell.cal-hol{background:#FBF6EA;box-shadow:none!important;outline:0} body.v2 .cal-cell.cal-hol .cal-daynum{color:var(--accent)}
+body.v2 .cal-cell.cal-sel{background:#EAF1F7!important;box-shadow:inset 0 0 0 2px #A67C2E!important}
+body.v2 .cal-cell.cal-hol{background:#F2F6FA;box-shadow:none!important;outline:0} body.v2 .cal-cell.cal-hol .cal-daynum{color:var(--accent)}
 body.v2 .cal-ck{background:none;padding:0;font-size:11.5px;color:var(--mute)} body.v2 .cal-ck span{background:none;color:inherit;padding:0;font-weight:500}
 body.v2 .cal-hl{color:var(--accent);background:none;padding:0;font-weight:600}
 body.v2 .cal-bar{height:7px;border-radius:4px;overflow:hidden} body.v2 .cal-bar span{transform-origin:left;animation:v2grow .6s cubic-bezier(.2,.8,.2,1) both}
@@ -3894,15 +3894,15 @@ body.v2 .v2-two .hcard{background:none;border:0;border-radius:0;box-shadow:none}
 body.v2 .login .go,body.v2 #li-go{background:#1E2427;color:#fff}
 
 body.v2 .leaflet-control-layers{border:0;border-radius:9px;box-shadow:0 2px 8px rgba(30,36,39,.3);padding:2px 4px;font:600 13.5px Manrope,sans-serif;color:#1E2427} body.v2 .leaflet-control-layers-base{display:flex} body.v2 .leaflet-control-layers-base label{display:flex;align-items:center;min-height:36px;padding:0 9px;cursor:pointer} body.v2 .leaflet-control-layers-base label>span{display:flex;align-items:center;gap:6px} body.v2 .leaflet-control-layers-selector{accent-color:#1E2427;margin:0;top:0}
-/* ══ brand colours: warm ivory, charcoal, logo gold and silver, with the Suite's own
+/* ══ brand colours: white, charcoal, logo gold and silver, with the Suite's own
    stage colours (blue, violet, gold, green) carrying the meaning ══ */
-body.v2{--bg:#FAF8F3;--sunk:#FBF9F5;--board:#EFEADF;--line:#E9E3D6;--line2:#D6CDBB;--gold:#C39B62;--accent-soft:#FAF1DE;--ink:#2C2C2E;--ink2:#46464A;--mute:#66645F;--faint:#726F69;
+body.v2{--bg:#FFFFFF;--sunk:#F7F8F9;--board:#ECEEF0;--line:#E3E6E9;--line2:#CBD0D5;--gold:#C39B62;--accent-soft:#EAF1F7;--ink:#2C2C2E;--ink2:#46464A;--mute:#66645F;--faint:#726F69;
   --blue:#2A6FA8;--violet:#7152A3;--green1:#1E7F56;--teal:#12757E;--amber:#96620F}
 @media(min-width:701px){
-  body.v2 .side{background:#F5F1E8;border-color:#E9E3D6} body.v2 .side-i:hover{background:#EBE4D5}
+  body.v2 .side{background:#FFFFFF;border-color:#E3E6E9} body.v2 .side-i:hover{background:#EFF2F4}
   body.v2 .side-i.on{background:#2C2C2E} body.v2 .side-i.on svg{color:#F3D695!important}
   body.v2 .side-g:nth-child(1) .side-i:not(.on) svg{color:#2A6FA8!important} body.v2 .side-g:nth-child(2) .side-i:not(.on) svg{color:#1E7F56!important} body.v2 .side-g:nth-child(3) .side-i:not(.on) svg{color:#A9772C!important} body.v2 .side-g:nth-child(4) .side-i:not(.on) svg{color:#7152A3!important}
-  body.v2 .top{background:rgba(250,248,243,.94)}
+  body.v2 .top{background:rgba(255,255,255,.96)}
   body.v2 :is(.dstats,.stats){border-top:0;gap:0} body.v2 :is(.dstat,.stat){position:relative;border-top:4px solid var(--h)!important}
   body.v2 :is(.dstat,.stat):nth-child(6n+1){--h:#2A6FA8} body.v2 :is(.dstat,.stat):nth-child(6n+2){--h:#1E7F56} body.v2 :is(.dstat,.stat):nth-child(6n+3){--h:#C39B62} body.v2 :is(.dstat,.stat):nth-child(6n+4){--h:#7152A3} body.v2 :is(.dstat,.stat):nth-child(6n+5){--h:#12757E} body.v2 :is(.dstat,.stat):nth-child(6n){--h:#B4482E}
   body.v2 :is(.dstat,.stat):first-child{padding-left:4px}
@@ -3918,16 +3918,24 @@ body.v2 #gnew,body.v2 .pact .btn.big:not(.ghost){background:#C39B62!important;co
 body.v2 .v2-two>.hcard .hcard-h{border-bottom:3px solid #7152A3} body.v2 .v2-two.one>.hcard .hcard-h{border-color:#12757E}
 .v2-week section{border-top-width:4px} .v2-week section:nth-child(1){border-color:#1E7F56} .v2-week section:nth-child(2){border-color:#B4482E} .v2-week section:nth-child(3){border-color:#2A6FA8} .v2-week section:nth-child(4){border-color:#C39B62}
 .v2-pil div:nth-child(1) b{color:#1E7F56} .v2-pil div:nth-child(2) b{color:#96620F} .v2-pil div:nth-child(3) b{color:#2A6FA8}
-.v2-tag.us{background:#8A5F1B} .v2-tag.them{background:#DDEAF5;color:#1F5684} .v2-nx em{color:#8A5F1B} .v2-jr:hover{background:#FBF6EA} .v2-bar{background:#EFEADF} .v2-bar i:not(.late){background:#2A6FA8}
+.v2-tag.us{background:#8A5F1B} .v2-tag.them{background:#DDEAF5;color:#1F5684} .v2-nx em{color:#8A5F1B} .v2-jr:hover{background:#F2F6FA} .v2-bar{background:#ECEEF0} .v2-bar i:not(.late){background:#2A6FA8}
 .v2-wd .v2-wxi,.v2-wxi{color:#C88A1D} .v2-wd:not(.bad) .v2-wxi:has(.v2-drops),.v2-cw .v2-wxi:has(.v2-drops),.v2-pw .v2-wxi:has(.v2-drops){color:#2A6FA8}
-.v2-c{background:#E7E1D4} .v2-c.present{background:#2B8059} .v2-c.absent{background:none;box-shadow:inset 0 0 0 2px #B4482E} .v2-c:is(.hol,.holiday){background:#F0D9A8} .v2-c:is(.vacation,.leave){background:#5C8FBD}
+.v2-c{background:#E1E4E8} .v2-c.present{background:#2B8059} .v2-c.absent{background:none;box-shadow:inset 0 0 0 2px #B4482E} .v2-c:is(.hol,.holiday){background:#F0D9A8} .v2-c:is(.vacation,.leave){background:#5C8FBD}
 /* pipeline: green behind, gold where it is now */
-.v2-pl{border-color:#C39B62} .v2-tr:before{background:#E2DBCC} .v2-tr:after{background:#2B8059} .v2-tr span i{background:#FAF8F3;border-color:#CFC6B4} .v2-tr .on i{background:#2B8059;border-color:#2B8059} .v2-tr .cur i{background:#F3D695;border-color:#8A5F1B} .v2-tr .bad.on i{background:#fff;border-color:#B4482E} .v2-tr .bad.cur i{border-color:#B4482E}
-.v2-ring{background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(#2B8059 calc(var(--p)*1%),#E9E3D6 0)}
+.v2-pl{border-color:#C39B62} .v2-tr:before{background:#DCE0E4} .v2-tr:after{background:#2B8059} .v2-tr span i{background:#FFFFFF;border-color:#C2C8CE} .v2-tr .on i{background:#2B8059;border-color:#2B8059} .v2-tr .cur i{background:#F3D695;border-color:#8A5F1B} .v2-tr .bad.on i{background:#fff;border-color:#B4482E} .v2-tr .bad.cur i{border-color:#B4482E}
+.v2-ring{background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(#2B8059 calc(var(--p)*1%),#E3E6E9 0)}
 .v2-types button:hover{background:#2C2C2E;border-color:#2C2C2E} .v2-types button{border-top:4px solid var(--t,#C39B62)} .v2-types button:nth-child(5n+1){--t:#2A6FA8} .v2-types button:nth-child(5n+2){--t:#1E7F56} .v2-types button:nth-child(5n+3){--t:#C39B62} .v2-types button:nth-child(5n+4){--t:#7152A3} .v2-types button:nth-child(5n){--t:#12757E}
-.v2-off button:hover{background:#F1EBDD} .v2-pin.area span{background:#2A6FA8;border:2px dashed #fff} .v2-mk .ar{background:#2A6FA8;border:1.5px dashed #fff;box-shadow:0 0 0 1px #2A6FA8}
-body.v2 .cal-cell:hover,body.v2 .cal-cell.cal-out{background:#FBF9F5} body.v2 .cal-cell.cal-sel{background:#FAF1DE!important} body.v2 .cal-cell.cal-hol{background:#FCF4E1}
-body.v2 [data-csel][style],body.v2 [data-jsel][style],body.v2 .jd-row[style*="inset"],body.v2 .cr-row[style*="inset"],body.v2 .md-row[style*="inset"],body.v2 .ad-row[style*="inset"]{background:#FAF1DE!important}
+.v2-off button:hover{background:#EFF2F4} .v2-pin.area span{background:#2A6FA8;border:2px dashed #fff} .v2-mk .ar{background:#2A6FA8;border:1.5px dashed #fff;box-shadow:0 0 0 1px #2A6FA8}
+body.v2 .cal-cell:hover,body.v2 .cal-cell.cal-out{background:#F7F8F9} body.v2 .cal-cell.cal-sel{background:#EAF1F7!important} body.v2 .cal-cell.cal-hol{background:#F2F6FA}
+body.v2 [data-csel][style],body.v2 [data-jsel][style],body.v2 .jd-row[style*="inset"],body.v2 .cr-row[style*="inset"],body.v2 .md-row[style*="inset"],body.v2 .ad-row[style*="inset"]{background:#EAF1F7!important}
+/* one numbered pin for every job */
+.v2-pin b{position:absolute;left:0;top:0;display:grid;place-items:center;font:800 11.5px/1 Manrope,sans-serif;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none}
+.v2-pin.pin span{width:32px;height:32px;margin:0;border:2px solid #fff;box-shadow:0 0 0 1px rgba(30,36,39,.55),0 5px 9px -3px rgba(0,0,0,.5)} .v2-pin.pin b{width:36px;height:34px}
+.v2-pin.area span{width:36px;height:36px;border-radius:50%;background:var(--c);border:2px dashed #fff;box-shadow:0 0 0 1px rgba(30,36,39,.55)} .v2-pin.area b{width:36px;height:36px}
+.v2-pin.lt b{color:#231C10} .v2-pin:hover,.v2-pin.hot{z-index:9999!important} .v2-pin.hot span{outline:3px solid #1E2427;outline-offset:1px}
+#v2-mapbox.far .v2-pin b{display:none} #v2-mapbox.far .v2-pin.pin span{width:15px;height:15px;margin:17px 0 0 8px;border-width:1.5px} #v2-mapbox.far .v2-pin.area span{width:15px;height:15px;margin:10px;border-width:1.5px}
+#v2-mapbox.far .v2-pin{pointer-events:none!important} #v2-mapbox.far .v2-pin span{pointer-events:auto}
+.v2-all{background:#fff;color:#1E2427;border:0;border-radius:9px;box-shadow:0 2px 8px rgba(30,36,39,.3);min-height:38px;padding:0 14px;font:700 13.5px Manrope,sans-serif;cursor:pointer} .v2-all:hover{background:#EFF2F4}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -24404,7 +24412,7 @@ function v2PinForm(id){
   };
 }
 function v2Where(j){
-  var p = V2.places[j.id]; if(p) return {lat:Number(p.lat), lon:Number(p.lon), k:'pin', t:{field:'Position from the field', typed:'From typed coordinates', nad27:'From NAD27 coordinates, within about 25 m'}[p.source]||'Pinned by hand'};
+  var p = V2.places[j.id]; if(p) return {lat:Number(p.lat), lon:Number(p.lon), k:'pin', t:{field:'Position from the field', typed:'From typed coordinates', nad27:'From NAD27 coordinates, within about 25 m', files:'From its survey files', plan:'From its survey plan, within about 25 m', centre:'Middle of the site, from its drawing'}[p.source]||'Pinned by hand'};
   var pts = (S.pillarPoints||[]).filter(function(x){ return x.job_id===j.id && x.easting && x.northing; });
   if(pts.length){ var u = v2Utm(pts.reduce(function(a,x){return a+Number(x.easting);},0)/pts.length, pts.reduce(function(a,x){return a+Number(x.northing);},0)/pts.length); return {lat:u.lat, lon:u.lon, k:'pin', t:'From its pillars'}; }
   var d = (S.pillarPlans||[]).filter(function(x){ return x.job_id===j.id && x.min_x>200000 && x.min_x<450000 && x.min_y>1700000; })[0];
@@ -24438,18 +24446,27 @@ VIEWS.map_after = function(){
     (base==='sat' && sat ? sat : road).addTo(m);
     if(sat) L.control.layers({'Map':road, 'Satellite':sat}, null, {collapsed:false, position:'topright'}).addTo(m);
     m.on('baselayerchange', function(e){ try{ localStorage.setItem('cr.map.base', e.layer===sat?'sat':'map'); }catch(x){} });
-    var groups = {};
-    S.jobs.forEach(function(j){ var s = stageOf(j); if(s<0||s>3) return; var w = v2Where(j); if(!w) return; var k = w.k==='area' ? w.lat+','+w.lon : j.id; (groups[k] = groups[k]||{w:w, l:[]}).l.push(j); });
-    var show = function(g){
-      $('#v2-mi').innerHTML = '<h3>'+(g.l.length>1?g.l.length+' jobs here':esc(g.l[0].job_number))+'</h3><p class="v2-hint">'+esc(g.w.t)+'</p>'+g.l.map(function(j){ var a = v2Act(j.job_number); return '<div class="v2-mj"><button type="button" class="lnk" data-mgo="'+j.id+'">'+esc(j.job_number+' · '+(j.title||''))+'</button>'+(a&&a.t?'<p>'+esc(a.t)+'</p>':'')+'<div><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+g.w.lat.toFixed(6)+','+g.w.lon.toFixed(6)+'">Directions</a> <button type="button" class="lnk" data-place="'+j.id+'">Move the pin</button></div></div>'; }).join('')+'<div id="v2-mw" class="v2-hint"></div>';
-      wire(); v2Wx({lat:g.w.lat, lon:g.w.lon}).then(function(d){ var e = $('#v2-mw'); if(!e) return; var n = d ? Object.keys(d).sort().filter(function(x){return x>=today();}).slice(0,3) : []; e.innerHTML = n.length ? n.map(function(x){ return '<b>'+(x===today()?'Today':new Date(x+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'}))+'</b> '+v2WxWord(d[x])[0]; }).join(' · ') : 'No forecast'; });
+    var spots = [], seen = {}, hot = null, list = S.jobs.map(function(j){ var s = stageOf(j); return s<0||s>3 ? null : {j:j, w:v2Where(j), s:s}; }).filter(function(x){ return x && x.w; });
+    var show = function(x, mk){
+      var j = x.j, a = v2Act(j.job_number);
+      if(hot && hot._icon) hot._icon.classList.remove('hot'); hot = mk; if(mk && mk._icon) mk._icon.classList.add('hot');
+      $('#v2-mi').innerHTML = '<h3>'+esc(j.job_number)+'</h3><p class="v2-hint">'+esc(x.w.t)+'</p><div class="v2-mj"><button type="button" class="lnk" data-mgo="'+j.id+'">'+esc(j.title||j.client_name||j.job_number)+'</button>'+(a&&a.t?'<p>'+esc(a.t)+'</p>':'')+'<div><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.w.lat.toFixed(6)+','+x.w.lon.toFixed(6)+'">Directions</a> <button type="button" class="lnk" data-place="'+j.id+'">Move the pin</button></div></div><div id="v2-mw" class="v2-hint"></div>';
+      wire(); v2Wx({lat:x.w.lat, lon:x.w.lon}).then(function(d){ var e = $('#v2-mw'); if(!e) return; var n = d ? Object.keys(d).sort().filter(function(y){return y>=today();}).slice(0,3) : []; e.innerHTML = n.length ? n.map(function(y){ return '<b>'+(y===today()?'Today':new Date(y+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'}))+'</b> '+v2WxWord(d[y])[0]; }).join(' · ') : 'No forecast'; });
     };
-    Object.keys(groups).forEach(function(k,i){
-      var g = groups[k], c = STAGES[stageOf(g.l[0])].c, n = g.l.length;
-      var mk = L.marker([g.w.lat,g.w.lon],{title:n>1?n+' jobs':g.l[0].job_number+' '+(g.l[0].title||''), icon:L.divIcon({className:'v2-pin '+g.w.k, iconSize:[34,34], iconAnchor:[17,g.w.k==='pin'?32:17], html:'<span style="--c:'+c+';--k:'+i+'">'+(n>1?n:'')+'</span>'})}).addTo(m);
-      mk.on('click', function(){ show(g); });
-      if(V2.focus && g.l.some(function(j){return j.id===V2.focus;})){ m.setView([g.w.lat,g.w.lon], 14); show(g); }
+    list.forEach(function(x,i){                                                            // every job gets its own pin with its own number
+      var key = x.w.lat.toFixed(4)+','+x.w.lon.toFixed(4), n = seen[key] = (seen[key]||0)+1, off = (n-1)*38;   // jobs on the very same spot stand side by side
+      var mk = L.marker([x.w.lat,x.w.lon],{title:x.j.job_number+' '+(x.j.title||''), riseOnHover:true, icon:L.divIcon({className:'v2-pin '+x.w.k+(x.s===3?' lt':''), iconSize:[36,36], iconAnchor:[(x.w.k==='pin'?16:18)-off, x.w.k==='pin'?38:18], html:'<span style="--c:'+STAGES[x.s].c+';--k:'+Math.min(i,20)+'"></span><b>'+esc(String(x.j.job_number||'').split('-').pop())+'</b>'})}).addTo(m);
+      mk.on('click', function(){ show(x, mk); }); spots.push([x.w.lat,x.w.lon]);
+      if(V2.focus===x.j.id){ m.setView([x.w.lat,x.w.lon], 16); show(x, mk); }
     });
+    var size = function(){ box.classList.toggle('far', m.getZoom()<11); }; m.on('zoomend', size);        // zoomed right out: one small dot per job
+    if(!V2.focus && spots.length){                                                             // open where most of the jobs are; "All jobs" shows the rest
+      var md = function(i){ var a = spots.map(function(p){return p[i];}).sort(function(x,y){return x-y;}); return a[Math.floor(a.length/2)]; }, c0 = md(0), c1 = md(1);
+      var near = spots.filter(function(p){ return Math.abs(p[0]-c0)<.16 && Math.abs(p[1]-c1)<.16; });
+      m.fitBounds(near.length>2?near:spots, {padding:[34,34], maxZoom:13, animate:false});
+    }
+    size();
+    var all = L.control({position:'bottomleft'}); all.onAdd = function(){ var b = L.DomUtil.create('button','v2-all'); b.type = 'button'; b.textContent = 'All jobs'; L.DomEvent.disableClickPropagation(b); b.onclick = function(){ m.fitBounds(spots, {padding:[46,46], maxZoom:13}); }; return b; }; if(spots.length>1) all.addTo(m);
     (S.pillarPoints||[]).forEach(function(p){ if(!p.easting||!p.northing) return; var u = p.lat ? {lat:Number(p.lat),lon:Number(p.lon)} : v2Utm(Number(p.easting),Number(p.northing));
       L.circleMarker([u.lat,u.lon],{radius:5, color:'#1E2427', weight:1.5, fillColor:'#E8C583', fillOpacity:1}).bindTooltip((p.pillar_no||'Pillar')+' · '+tc(p.status)+' · '+jobNum(p.job_id)).addTo(m); });
     V2.focus = null;

@@ -24367,8 +24367,9 @@ VIEWS.map_after = function(){
     if(V2.map){ try{ V2.map.remove(); }catch(e){} }
     var L = window.L, m = V2.map = L.map(box,{zoomControl:true, attributionControl:true, zoomAnimation:!V2_CALM}).setView([17.2,-88.75], 9);
     m.attributionControl.setPrefix('');
-    L.geoJSON(V2_BELIZE,{style:{color:'#7F918B', weight:1.2, fillColor:'#FFFFFF', fillOpacity:.9}, interactive:false}).addTo(m);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap contributors'}).addTo(m);
+    var land = L.geoJSON(V2_BELIZE,{style:{color:'#7F918B', weight:1.2, fillColor:'#FFFFFF', fillOpacity:.9}, interactive:false}).addTo(m);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap contributors'})
+      .on('tileload', function(){ if(land){ land.remove(); land = null; } }).addTo(m);      // the plain outline is only a stand-in until the real map shows
     var groups = {};
     S.jobs.forEach(function(j){ var s = stageOf(j); if(s<0||s>3) return; var w = v2Where(j); if(!w) return; var k = w.k==='area' ? w.lat+','+w.lon : j.id; (groups[k] = groups[k]||{w:w, l:[]}).l.push(j); });
     var show = function(g){

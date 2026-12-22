@@ -24855,6 +24855,20 @@ daySheet = function(forDate){
   };
 };
 
+/* ── Jobs sorted by "Recently updated": the job itself, its notes, files and applications ── */
+var v2SaveT = save;
+save = function(table, row, id){ return v2SaveT(table, table==='jobs' && id && row ? Object.assign({}, row, {updated_at:new Date().toISOString()}) : row, id); };
+function v2Touched(){
+  var m = {}, up = function(id,t){ var x = Date.parse(t||''); if(id && x && x<=Date.now()+864e5 && x>(m[id]||0)) m[id] = x; };
+  S.jobs.forEach(function(j){ up(j.id, j.created_at); up(j.id, j.updated_at); });
+  (S.jobNotes||[]).forEach(function(n){ up(n.job_id, n.created_at); }); (S.jobFiles||[]).forEach(function(f){ up(f.job_id, f.uploaded_at); }); (S.applications||[]).forEach(function(a){ up(a.job_id, a.created_at); });
+  return m;
+}
+var v2JobsF0 = jobsFiltered, v2JobsV0 = VIEWS.jobs;
+jobsUI.sort = 'upd';
+jobsFiltered = function(){ var l = v2JobsF0(); if(jobsUI.sort!=='upd') return l; var m = v2Touched(); return l.sort(function(a,b){ return (m[b.id]||0)-(m[a.id]||0); }); };
+VIEWS.jobs = function(){ return v2JobsV0().replace(/<button type="button" data-jsort=/, function(x){ return '<button type="button" data-jsort="upd" class="'+(jobsUI.sort==='upd'?'on':'')+'">'+(isPhone()?'Recent':'Recently updated')+'</button>'+x; }); };
+
 /* ── menu ─────────────────────────────────────────────────────────── */
 NAV_ICON.pipe = 'M3 17l5-7 5 4 8-9M3 21h18M8 10V6M13 14v-4M21 5v4';
 NAV_ICON.map = 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z';

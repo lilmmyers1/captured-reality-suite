@@ -14708,6 +14708,7 @@ function empPage(id){
           tbl([{t:'Date'},{t:'Job'},{t:'Amount',num:1},{t:'Paid'}], rowsC, 'No cooking days ticked yet. Tick “Cooked” on his row when taking attendance.', '◷'),
           (admin && owed.length ? '<button class="btn sm" id="ck-pay">Mark paid</button>' : ''));
       })() : '')+
+      (admin ? phoneCard(e) : '')+
       card('Recent work', recentTs.length?recentTs.length+' this week':'', tbl(
         [{t:'Date'},{t:'Job'},{t:'Work'},{t:'Attendance'},{t:'Days',num:1}].concat(full?[{t:'Cost',num:1}]:[]),
         recentRows,'No hours logged in the last 7 days.','◷'))+
@@ -20001,11 +20002,10 @@ function reviewTimesheetModal(type, from, to, l){
   var ts = S.timesheets.filter(function(t){ return t.employee_id===l.e.id && t.entry_date>=from && t.entry_date<=to; })
     .sort(function(a,b){ return a.entry_date<b.entry_date ? -1 : 1; });
   var m0 = tsdModel(l.e, from, to, null);
-  var saved = tsAdjRows(l.e.id, from, to);
-  var items = saved.length
-    ? saved.filter(function(a){ return a.kind!=='reviewed'; }).sort(function(a,b){ return (a.sort||0)-(b.sort||0); })
-        .map(function(a){ return {kind:a.kind, label:a.label, amount:Number(a.amount)}; })
-    : tsAdjLogged(ts);
+  var saved = tsAdjRows(l.e.id, from, to), marked = tsAdjMarked(saved);
+  var items = saved.filter(function(a){ return a.kind!=='reviewed'; }).sort(function(a,b){ return (a.sort||0)-(b.sort||0); })
+    .map(function(a){ return {kind:a.kind, label:a.label, amount:Number(a.amount)}; });
+  if(!marked){ items = tsAdjLogged(ts).concat(items); if(ts.length) items = items.concat(phoneItems(l.e.id, from, to, items)); }
   items = items.concat(pettyAdvanceItems(l.e.id, from, to, items));
 
   var rows = ts.map(function(t){
@@ -20038,7 +20038,7 @@ function reviewTimesheetModal(type, from, to, l){
       sec('allowance', 'Allowances', 'added after pay is worked out — say what each one is for')+
       sec('deduction', 'Deductions', 'taken off after pay — not Social Security or income tax, which come off pay')+
     '</div>'+
-    (!saved.length && items.length && edit ? '<div class="hint" style="margin-top:8px">The allowance lines above came from the daily entries — check them, change or remove any, then save.</div>' : '')+
+    (!marked && items.length && edit ? '<div class="hint" style="margin-top:8px">The lines above were filled in for you, from the daily entries, saved advances and phone payments — check them, change or remove any, then save.</div>' : '')+
     (!admin ? '<div class="hint" style="margin-top:8px">Allowances and deductions are entered by the office.</div>' : '')+
     '<div class="g2" style="margin-top:14px">'+
       fld('Income tax to withhold', 'trv_tax', {value:num(m0.tax,2), num:true, step:'0.01', dis:!edit,
@@ -21230,12 +21230,15 @@ function tsdModel(e, from, to, ov){
      Then the allowances and deductions saved for this period in Payroll's
      Review & generate. Until a period is reviewed, the allowances logged on
      the daily entries stand in for the allowance lines. */
-  var saved = ov.adj || tsAdjRows(e.id, from, to), reviewed = saved.length>0;
+  var saved = ov.adj || tsAdjRows(e.id, from, to), reviewed = tsAdjMarked(saved);
   var bySort = function(a,b){ return (a.sort||0)-(b.sort||0); };
   var allowItems = reviewed ? saved.filter(function(a){ return a.kind==='allowance'; }).sort(bySort).map(function(a){ return {label:a.label, amount:round2(a.amount)}; })
     : [['Travel',trav],['Meal',meal],['Oil',oil],['Other',other]].filter(function(x){ return x[1]>0; }).map(function(x){ return {label:x[0], amount:x[1]}; })
-        .concat((function(){ var ck = cookItem(e.id, all); return ck ? [ck] : []; })());
-  var dedItems = reviewed ? saved.filter(function(a){ return a.kind==='deduction'; }).sort(bySort).map(function(a){ return {label:a.label, amount:round2(a.amount)}; }) : [];
+        .concat((function(){ var ck = cookItem(e.id, all); return ck ? [ck] : []; })())
+        // lines added ahead of the review (an advance, a reimbursement) count alongside the daily ones
+        .concat(saved.filter(function(a){ return a.kind==='allowance'; }).sort(bySort).map(function(a){ return {label:a.label, amount:round2(a.amount)}; }));
+  var dedItems = saved.filter(function(a){ return a.kind==='deduction'; }).sort(bySort).map(function(a){ return {label:a.label, amount:round2(a.amount)}; });
+  if(!reviewed && all.length) phoneItems(e.id, from, to, dedItems).forEach(function(x){ dedItems.push({label:x.label, amount:x.amount}); });
   allow = round2(allowItems.reduce(function(a,x){ return a+x.amount; },0));
   if(typeof pettyAdvanceItems==='function') pettyAdvanceItems(e.id, from, to, dedItems).forEach(function(x){ dedItems.push({label:x.label, amount:x.amount}); });
   var ded = round2(dedItems.reduce(function(a,x){ return a+x.amount; },0));
@@ -22200,6 +22203,64 @@ function pettyAdvanceItems(eid, from, to, have){
     var i = (have||[]).findIndex(function(h, k){ return used.indexOf(k)<0 && h.label===x.label; });
     if(i<0) return true; used.push(i); return false;
   });
+}
+/* ── Phone payments ──────────────────────────────────────────────
+   Company phones bought with staff (phone purchase agreements): the person's
+   share comes off each biweekly pay until it is paid. Plans are the app
+   setting "phone_plans": [{employee_id, total, per, start}] -- start is the
+   first day of the first pay period it comes off. Until a period is reviewed
+   the payment is offered as a deduction line (tsdModel and Review & send);
+   what counts as paid is read back from the lines saved on reviewed periods,
+   so a changed or removed line changes the count too. */
+var PHONE_RE = /^phone (payment|deduction)/i, PHONE_UP_RE = /^phone upfront/i;
+function phonePlan(eid){
+  var l = S.settings && S.settings.phone_plans;
+  return (Array.isArray(l) ? l : []).find(function(p){ return p && p.employee_id===eid && Number(p.total)>0 && Number(p.per)>0 && p.start; }) || null;
+}
+function tsAdjMarked(rows){ return rows.some(function(a){ return a.kind==='reviewed'; }); }
+/* the phone lines on this person's reviewed periods, oldest first */
+function phoneLines(eid, re){
+  var rows = (S.tsAdj||[]).filter(function(a){ return a.employee_id===eid; }), done = {};
+  rows.forEach(function(a){ if(a.kind==='reviewed') done[a.period_start+'|'+a.period_end] = 1; });
+  return rows.filter(function(a){ return a.kind==='deduction' && (re||PHONE_RE).test(a.label||'') && Number(a.amount)>0 && done[a.period_start+'|'+a.period_end]; })
+    .sort(function(a,b){ return a.period_start<b.period_start?-1:a.period_start>b.period_start?1:0; });
+}
+function phoneCount(pl){ return Math.ceil(round2(Number(pl.total)/Number(pl.per)*1000)/1000 - 0.001); }
+function phoneItems(eid, from, to, have){
+  var pl = phonePlan(eid); if(!pl || from<pl.start) return [];
+  var len = Math.round((new Date(to+'T00:00:00')-new Date(from+'T00:00:00'))/86400000)+1;
+  if(len<8 || len>20) return [];                                                    // one biweekly pay only, not a report over some other stretch
+  if((have||[]).some(function(h){ return h.kind!=='allowance' && PHONE_RE.test(h.label||''); })) return [];
+  var ls = phoneLines(eid);
+  if(ls.some(function(a){ return a.period_start<=to && a.period_end>=from; })) return [];   // already came off a pay that shares these days
+  var before = ls.filter(function(a){ return a.period_start<from; });
+  var left = round2(Number(pl.total) - before.reduce(function(a,x){ return a+Number(x.amount); },0));
+  if(left<=0.004) return [];
+  return [{kind:'deduction', label:'Phone payment ('+(before.length+1)+' of '+phoneCount(pl)+')', amount:round2(Math.min(Number(pl.per), left))}];
+}
+/* Crew profile (administrators): every phone payment, and what is left */
+function phoneCard(e){
+  var pl = phonePlan(e.id); if(!pl) return '';
+  var ls = phoneLines(e.id), up = phoneLines(e.id, PHONE_UP_RE), n = phoneCount(pl), bal = Number(pl.total), paid = 0, paidN = 0;
+  var stat1 = function(a){
+    var sv = prSavedFor(e.id, a.period_start, a.period_end), ap = apprFor(e.id, a.period_start, a.period_end)[0];
+    return {ref:(ap && ap.ref_no)||'', on:(sv && sv.line.paid_date)||null, st:ap ? ap.status : null};
+  };
+  var pillOf = function(x){ return x.on ? '<span class="pill p-ok">Paid '+esc(dt(x.on))+'</span>' : x.st==='approved' ? '<span class="pill p-info">Approved, not paid yet</span>' : x.st==='pending' ? '<span class="pill p-warn">Waiting for Javier</span>' : '<span class="pill p-mute">On his time sheet</span>'; };
+  var rows = ls.map(function(a, i){
+    var x = stat1(a); bal = round2(bal-Number(a.amount)); if(x.on){ paid = round2(paid+Number(a.amount)); paidN++; }
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(dt(a.period_start))+' – '+esc(dt(a.period_end))+(x.ref?'<div class="mut mono" style="font-size:11.5px">'+esc(x.ref)+'</div>':'')+'</td>'+
+      '<td class="num money">'+money(a.amount)+'</td><td class="num money">'+money(bal)+'</td><td>'+pillOf(x)+'</td></tr>';
+  });
+  var nx = (e.pay_period==='biweekly' ? apprStdPeriods(e) : []).filter(function(p){ return phoneItems(e.id, p.ws, p.we, []).length; })[0];
+  if(nx){ var it = phoneItems(e.id, nx.ws, nx.we, [])[0];
+    rows.push('<tr><td>'+(ls.length+1)+'</td><td>'+esc(dt(nx.ws))+' – '+esc(dt(nx.we))+'</td><td class="num money">'+money(it.amount)+'</td><td class="num money">'+money(round2(bal-it.amount))+'</td><td><span class="pill p-mute">Comes off this pay</span></td></tr>'); }
+  var left = round2(Number(pl.total)-paid);
+  return card('Phone payments', paidN+' of '+n+' paid',
+    '<div class="card-b" style="padding-bottom:6px"><div class="hint" style="margin-top:0">'+money(pl.per)+' comes off each pay on its own until his '+money(pl.total)+' share of the phone is paid. '+
+      '<b>'+money(paid)+' paid · '+money(left)+' left</b>'+
+      up.map(function(a){ var x = stat1(a); return '<br>Upfront payment (separate): '+money(a.amount)+(x.on?', paid '+esc(dt(x.on)):''); }).join('')+'</div></div>'+
+    tbl([{t:'No.'},{t:'Pay period'},{t:'Amount',num:1},{t:'Balance left',num:1},{t:'Status'}], rows, 'No payments yet.', '◷'));
 }
 var PETTY_CATS = ['Pay advance','Fuel','Meals','Office supplies','Field supplies','Transport','Postage & fees','Repairs','Cleaning','Other'];
 var pettyUI = {month:'all'};

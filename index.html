@@ -15778,7 +15778,7 @@ function tsForm(t){
         hint:'Enter the amount withheld for this pay period, if any'})+
   '</div>'+
   '<div id="ts-out-wrap" style="display:'+(t.work_for_id?'block':'none')+'">'+
-    fld('Add to timesheet — we pay the crew, the surveyor pays us back','on_timesheet',{value:!!t.on_timesheet, check:1})+
+    fld('Add to timesheet — we pay the crew, the surveyor pays us back','on_timesheet',{value:(t.id && t.work_for_id) ? !!t.on_timesheet : true, check:1})+
     fld('Paid on','outside_paid_on',{value:t.outside_paid_on, type:'date',
       hint:'Not ticked: the surveyor pays the crew for this day himself, so it stays out of our payroll. Ticked: it is on their timesheet and pay run, and this is the date he paid us back. Leave blank while it is still owed. Neither way is it a job cost.'})+
   '</div>'+ fld('Notes','notes',{value:t.notes, area:1, rows:2});
@@ -16122,7 +16122,7 @@ function daySheet(forDate){
     if(js){ js.disabled = !!boss; if(boss){ js.value = ''; if(note) note.style.display = 'none'; } }
     if(of && boss) of.checked = false;
     var tw = $('#modal-box [data-outtsw="'+id+'"]');
-    if(tw){ tw.style.display = boss ? 'block' : 'none'; if(!boss){ var tcb = tw.querySelector('input'); if(tcb) tcb.checked = false; } }
+    if(tw){ tw.style.display = boss ? 'block' : 'none'; var tcb = tw.querySelector('input'); if(tcb) tcb.checked = !!boss; }   // on by default: we issue the pay, he pays us back
   }
   function wireRowInteractions(){
     $$('[data-at]').forEach(function(sel){
@@ -16219,6 +16219,8 @@ function daySheet(forDate){
       var outBtn = $('#modal-box .out-tg.on[data-outfor="'+e.id+'"]');
       var jobSel = outBtn ? OUTSIDE_PREFIX+outBtn.dataset.boss : $('#modal-box [data-jb="'+e.id+'"]').value;
       var tsEl = $('#modal-box [data-outts="'+e.id+'"]'), outTs = !!(outBtn && tsEl && tsEl.checked);   // we pay it; he pays us back
+      // a later job for him: his tick when it shows, what the day was saved with, else on the timesheet
+      var outTsX = function(fid){ if(outBtn) return outTs; var pv = (priorMap[e.id]||[]).find(function(p){ return p.work_for_id===fid; }); return pv ? !!pv.on_timesheet : true; };
       var isOther = jobSel===JOB_OTHER;
       // "Working for Jose Depaz" -- no job, flagged as outside work (his pay, not ours)
       var forId = present ? outsideForFromSel(jobSel) : null;
@@ -16282,7 +16284,7 @@ function daySheet(forDate){
           var isOtherX = x.sel===JOB_OTHER, forIdX = outsideForFromSel(x.sel);
           var jobX = forIdX ? null : isOtherX ? (internalJ?internalJ.id:null) : x.sel;
           newRowsForEmp.push({employee_id:e.id, job_id: jobX, entry_date:date, attendance:att,
-            work_type: x.wt, notes: withHolNote((isOtherX ? x.note : null)||keepNote(forIdX), hwOn), days_worked: x.days, work_for_id: forIdX, on_timesheet: !!forIdX && outTs,
+            work_type: x.wt, notes: withHolNote((isOtherX ? x.note : null)||keepNote(forIdX), hwOn), days_worked: x.days, work_for_id: forIdX, on_timesheet: !!forIdX && outTsX(forIdX),
             rate_applied: rateFor(xi+1),
             travel_allowance: 0, meal_allowance: 0});
         });
@@ -16533,7 +16535,7 @@ VIEWS.outside = function(){
   });
 
   return phead('Working for '+name,
-      'Days the crew spent on '+first+'’s own surveys. '+first+' pays the crew for these himself — unless the day was added to their timesheet, then we pay them and '+first+' pays us back. None of it is a job cost of ours.',
+      'Days the crew spent on '+first+'’s own surveys. We pay the crew on their timesheets and '+first+' pays us back, unless “Add to timesheet” was unticked because '+first+' paid them himself. None of it is a job cost of ours.',
       '<button class="btn big" id="out-log">+ Log a day for '+esc(first)+'</button>')+
     (bosses.length>1?'<div class="seg">'+bosses.map(function(b){
       return '<button type="button" data-out-boss="'+b.id+'"'+(b.id===bossId?' class="on"':'')+'>'+esc(b.display_name)+'</button>';
@@ -16548,7 +16550,7 @@ VIEWS.outside = function(){
     '</div>'+
     card('What '+first+' owes us', rcRows.length?String(rcRows.length):null, tbl(
       [{t:'Internal invoice'},{t:'Days worked'},{t:'Days',num:1},{t:'Amount',num:1},{t:'Status'},{t:''}], rcRows,
-      'Nothing yet. Tick “Add to timesheet” under “Working for '+first+'” when we pay the crew for a day — it shows up here to put on an internal invoice.','✓'))+
+      'Nothing yet. Days logged as “Working for '+first+'” show up here on their own, ready to put on an internal invoice.','✓'))+
     card('What '+first+' still owes the crew', owedRows.length?String(owedRows.length):null, tbl(
       [{t:'Person'},{t:'Days',num:1},{t:'Owed since'},{t:'Owed',num:1},{t:''}], owedRows,
       'Nothing owed — '+first+' is paid up with everyone.','✓'))+
@@ -16626,7 +16628,7 @@ function outsideDayForm(bossId, forDate){
           (also.length?'<div class="hint" style="margin-top:2px">Also logged that day: '+esc(also.join(', '))+'</div>':'')+'</td>'+
         '<td class="num"><input data-od="'+e.id+'" value="'+esc(String(ex?Number(ex.days_worked||0):1))+'" style="width:78px;text-align:right"></td>'+
         '<td class="num money mut">'+money(ex?ex.rate_applied:e.daily_rate)+'</td>'+
-        '<td style="text-align:center"><input type="checkbox" data-ots="'+e.id+'" aria-label="Add '+esc(e.display_name)+'’s day to the timesheet"'+(ex&&ex.on_timesheet?' checked':'')+'></td></tr>';
+        '<td style="text-align:center"><input type="checkbox" data-ots="'+e.id+'" aria-label="Add '+esc(e.display_name)+'’s day to the timesheet"'+(!ex||ex.on_timesheet?' checked':'')+'></td></tr>';
     }).join('');
   }
   openModal('Log a day for '+empName(bossId),
@@ -16634,7 +16636,7 @@ function outsideDayForm(bossId, forDate){
     '<div class="tw"><table><thead><tr><th>Who worked for '+esc(first)+'</th><th class="num">Days</th><th class="num">Rate</th><th style="text-align:center">Add to timesheet</th></tr></thead>'+
       '<tbody id="od-rows">'+rowsHtml(date)+'</tbody></table></div>'+
     fld('Notes (optional)','_onote',{area:1, rows:2, ph:'e.g. boundary survey at Spanish Lookout'})+
-    '<div class="hint">'+esc(first)+' pays the crew for these days himself — unless you tick “Add to timesheet”: then we pay them in their pay run and '+esc(first)+' pays us back (Crew › For '+esc(first)+' › Make internal invoice). Never a job cost of ours. '+
+    '<div class="hint">We pay the crew for these days in their pay run and '+esc(first)+' pays us back: the amount goes on what he owes us (Crew › For '+esc(first)+'). Untick “Add to timesheet” only when '+esc(first)+' pays that person himself. Never a job cost of ours. '+
       'Untick someone to remove their day for '+esc(first)+'.</div>',
     '<div class="sp"></div><button class="btn ghost" id="od-cancel">Cancel</button><button class="btn" id="od-save">Save</button>');
   $('#modal-box [name=_odate]').onchange = function(){
@@ -24920,7 +24922,7 @@ daySheet = function(forDate){
       to('wt').value = from('wt').value; to('dy').value = from('dy').value;
       tb.querySelectorAll('.jbx').forEach(function(x){ tr.querySelector('[data-addjob]').click(); var y = $$('.jbx',tr).pop();
         ['job','note','wt','dy'].forEach(function(c){ y.querySelector('.jbx-'+c).value = x.querySelector('.jbx-'+c).value; }); fire(y.querySelector('.jbx-job')); });
-      ['of','ck','outts'].forEach(function(k){ var a = from(k), z = to(k); if(a && z) z.checked = a.checked; });
+      ['of','ck'].forEach(function(k){ var a = from(k), z = to(k); if(a && z) z.checked = a.checked; });
       if(to('hw')) to('hw').checked = false;
       tr.classList.remove('v2-fl'); void tr.offsetWidth; tr.classList.add('v2-fl'); done++;
     });
